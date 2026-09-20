@@ -1,0 +1,136 @@
+{
+  "checks": {
+    "accepted_anchor": {
+      "expected_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+      "pass": true,
+      "recalibrated": false,
+      "sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97"
+    },
+    "active_seed_governance": {
+      "pass": true,
+      "status": "V1.2.0 FINAL SEED MASTER AND INDEX FROZEN; UNUSED"
+    },
+    "anchor_oracle_definition_consistency": {
+      "finding": "Anchor O is explicitly bound to the accepted x/r generating basis rather than an H2 surrogate.",
+      "pass": true
+    },
+    "execution_control": {
+      "interruption_resume_hash": "9593e2ee5e9a58408a9f604f2ff9e78f51dcfc36469c3deb2129639c6ca2d3ca",
+      "pass": true,
+      "serial_parallel_hash": "148e894ffee098f44eeb5142389474738687295e325a5f3b7d036ddec7b0c35e",
+      "status": "PASS"
+    },
+    "final_results_absent": {
+      "directory_exists": false,
+      "files": [],
+      "pass": true
+    },
+    "final_seed_index": {
+      "bad_derivations": 0,
+      "bad_scenario_hashes": 0,
+      "bad_seed32_mappings": 0,
+      "duplicate_keys": 0,
+      "expected_rows": 100000,
+      "maximum_seed32": 4294937379,
+      "minimum_seed32": 1552,
+      "missing_scenarios": [],
+      "pass": true,
+      "rows": 100000,
+      "seed_index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+      "unique_keys": 100000,
+      "wrong_scenario_counts": {}
+    },
+    "final_seed_registry": {
+      "final_scientific_seeds_used": false,
+      "materialised_rows": 100000,
+      "pass": true,
+      "registry_sha256": "444a5f94aeb1190089c13c9c794fac8031d5071cf60b0fac18daa361898fb799",
+      "status": "FROZEN; UNUSED"
+    },
+    "pre_final_seed_manifest": {
+      "checked_files": 72,
+      "failures": [],
+      "pass": true
+    },
+    "pre_seed_gate": {
+      "final_scientific_seed_branch_used": false,
+      "final_seed_index_read_during_tests": false,
+      "pass": true,
+      "status": "PASS"
+    },
+    "production_smoke": {
+      "bootstrap_draws": 50,
+      "estimand_groups": [
+        "arm_metric",
+        "decision_domain",
+        "decision_flag",
+        "decision_state",
+        "oracle_diagnostic",
+        "ordered_or_factorial_contrast",
+        "study_bootstrap"
+      ],
+      "evaluation_n": 20000,
+      "folds": 5,
+      "long_result_rows": 167,
+      "pass": true,
+      "pilot_validation_status": "PASS",
+      "record_count": 1,
+      "seed_branch": "pilot",
+      "status": "COMPLETE",
+      "successful_replicates": 1,
+      "training_n": 3472
+    },
+    "pytest": {
+      "exitcode": 0,
+      "pass": true,
+      "passed": 18,
+      "total": 18
+    },
+    "runner_safeguards": {
+      "confirmation_literal": "EXECUTE_FROZEN_CKD_COMPARATOR_V1_2_0",
+      "frozen_output_names": [
+        "FINAL_SEED_USE_RECEIPT_v1.2.0.json",
+        "all_prespecified_scenario_results_v1.2.0.csv",
+        "decision_probabilities_v1.2.0.csv",
+        "failure_log_v1.2.0.csv",
+        "final_execution_metadata_v1.2.0.json",
+        "final_execution_validation_v1.2.0.json",
+        "replicate_results_v1.2.0.jsonl.gz"
+      ],
+      "pass": true,
+      "required_fragments_present": {
+        "--stop-after-batches is a pilot-test control and is prohibited on the final branch": true,
+        "08_results is not empty; a new final execution requires an empty results directory": true,
+        "EXECUTE_FROZEN_CKD_COMPARATOR_V1_2_0": true,
+        "FINAL_SEED_USE_RECEIPT_v1.2.0.json": true,
+        "all_prespecified_scenario_results_v1.2.0.csv": true,
+        "args.profile != \"production\"": true,
+        "final_execution_validation_v1.2.0.json": true,
+        "partial final execution is prohibited": true,
+        "pilot runs are prohibited from writing inside 08_results": true,
+        "the final seed branch must write to the frozen package 08_results directory": true
+      }
+    },
+    "scenario_registry": {
+      "decision_layer_count": 26,
+      "definition_hashes_unique": true,
+      "module_counts": {
+        "empirical_anchor": 1,
+        "one_factor": 22,
+        "primary_mechanistic": 25,
+        "proxy_sensitivity": 36,
+        "signal_contamination": 16
+      },
+      "pass": true,
+      "scenario_count": 100,
+      "scenario_ids_unique": true
+    }
+  },
+  "final_scientific_execution": "NOT RUN",
+  "final_seed_status": "FROZEN; UNUSED",
+  "next_authorised_operation": "Execute the frozen v1.2.0 registry once, in the prescribed module order, using the final branch and exact confirmation literal.",
+  "object_name": "A-004 final execution readiness validation",
+  "scientific_protocol_status": "FROZEN",
+  "status": "PASS",
+  "version": "1.2.0"
+}

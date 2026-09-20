@@ -1,0 +1,15 @@
+{
+  "production_datasets": 1200,
+  "analysis_model_fits": 42000,
+  "nuisance_generator_fits": 3,
+  "completed_cells": 9,
+  "bootstrap_per_dataset": 2000,
+  "total_patient_cluster_bootstrap_draws": 2400000,
+  "max_ordered_identity_error": 0.0,
+  "all_expected_cells_and_replicates": true,
+  "failures": 0,
+  "panel_identity": "RECONSTRUCTED R45, NOT VERIFIED TERMINAL PANEL",
+  "result_files": "all production records retained",
+  "aggregate_cohort_identity": "3472 episodes / 3461 patients / 386 observed primary events",
+  "private_patient_level_intermediates_excluded_from_export": true
+}

@@ -1,0 +1,17 @@
+{
+  "patient_overlap_between_folds": 0,
+  "fold_rows": [
+    695,
+    696,
+    695,
+    693,
+    693
+  ],
+  "fold_primary_events": [
+    72,
+    77,
+    72,
+    90,
+    75
+  ]
+}

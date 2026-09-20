@@ -1,0 +1,20 @@
+{
+  "cohort_flow_matches_all_six_stages": true,
+  "all_seven_band_counts_match": true,
+  "observed_primary_events": 386,
+  "reference_change_events": 1019,
+  "female_episodes": 1209,
+  "age_and_sex_included": true,
+  "baseline_complete": true,
+  "unique_patient_time_pairs": 3472,
+  "panel_size": 45,
+  "panel_quartiles": [
+    23.0,
+    33.0,
+    42.0
+  ],
+  "panel_selected_without_outcome": true,
+  "panel_equivalence_to_original_F": "UNVERIFIED; reconstructed R45 is not the recovered terminal panel",
+  "source_and_spec_hashes_match": true,
+  "status": "PASS"
+}

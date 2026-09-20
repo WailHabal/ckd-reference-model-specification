@@ -1,0 +1,33 @@
+{
+  "status": "ACCEPTED",
+  "anchor_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+  "objective": 0.3323088442559418,
+  "hard_acceptance": {
+    "pass": true,
+    "checks": {
+      "prevalence": true,
+      "aurocs": true,
+      "contrasts": true,
+      "objective": true,
+      "ordering": true
+    },
+    "auroc_errors": {
+      "L": 0.005563571381692167,
+      "S": 0.0040278888727582896,
+      "B": 0.0029820171787101613,
+      "F": 0.0038644204768043533
+    },
+    "contrast_errors": {
+      "S-L": 0.0015356825089338916,
+      "B-S": 0.0010458716940481335,
+      "F-B": 0.0008824032980942337
+    },
+    "ordering": {
+      "S>L": true,
+      "S>B": true,
+      "F>B": true
+    },
+    "rms": 0.3323088442559418
+  },
+  "final_seeds_may_be_materialised": true
+}

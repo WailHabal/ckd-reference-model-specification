@@ -1,0 +1,260 @@
+version: 1.2.0
+status: FROZEN BEFORE NEW FINAL-SEED BRANCH; FINAL SCIENTIFIC EXECUTION NOT RUN
+amendment: A-004
+purpose: Convert the v1.1.0 scientific specification into a complete, deterministic and restartable final-execution
+  contract without opening any final scientific seed.
+module_execution_order:
+- primary_mechanistic
+- proxy_sensitivity
+- signal_contamination
+- one_factor
+- empirical_anchor
+scenario_registry:
+  path: scenario_registry_v1.2.0.csv
+  expected_scenarios: 100
+  rule: The explicit registry, not implicit YAML cartesian products, is authoritative for execution.
+one_factor_reference_cell:
+  generator: mechanistic
+  baseline_shape: second_Hermite
+  lambda: 0.55
+  gamma: 0.5
+  beta: 0.4
+  theta_age: 0.2
+  theta_sex: 0.1
+  rho_P: 0.0
+  rho_ZS: 0.0
+  rho_W: 0.8
+  panel_total: 45
+  n_proxy: 10
+  n_noise: 34
+  n_signal: 1
+  prevalence: 0.11117511520737328
+  performance_training_n: 3472
+  performance_evaluation_n: 20000
+  study_episodes: 3472
+  spline_n_knots: 5
+  missingness: none
+  rule: Each one-factor scenario changes exactly one named field; duplicated reference levels remain separate prespecified
+    cells with independent seed namespaces.
+panel_allocation:
+  n_signal: 1
+  non_signal_proxy_fraction: 0.22727272727272727
+  algorithm: n_proxy = floor((panel_total-1)*10/44 + 0.5); n_noise = panel_total-1-n_proxy. This gives 1/4/1 for
+    panel_total 6, 10/34/1 for 45, and 23/76/1 for 100.
+missingness:
+  scope: Panel channels only; baseline, age and sex remain observed.
+  mechanisms:
+    none:
+      target_marginal_rate: 0.0
+    empirical_like_MCAR:
+      target_marginal_rate: 0.2
+      equation: M_ij ~ Bernoulli(0.20), independently across rows and panel channels.
+      label_qualification: The inherited label is retained for scenario continuity and is not claimed to be estimated
+        from Quanzhou row-level data.
+    baseline_dependent_MAR:
+      target_marginal_rate: 0.2
+      equation: logit Pr(M_ij=1 | z_i) = -1.5619223658217445 + 0.8*z_i.
+      conditional_independence: Missingness draws are independent across panel channels conditional on z.
+  logistic_handling: Median imputation fitted in the training partition plus one indicator for every panel column
+    observed missing in that training partition.
+  xgboost_handling: Native NaN plus the same training-defined panel missingness indicators.
+baseline_shape_functions:
+  common_standard_normal_reference: Z ~ Normal(0,1)
+  second_Hermite:
+    equation: H2(z)=(z^2-1)/sqrt(2)
+    mean: 0
+    variance: 1
+    correlation_with_z: 0
+  asymmetric_U:
+    equation: A(z)=[H2(z)+0.35*H3(z)]/sqrt(1+0.35^2), H3(z)=(z^3-3z)/sqrt(6)
+    mean: 0
+    variance: 1
+    correlation_with_z: 0
+    interpretation: Asymmetric U-shaped sensitivity over the material probability mass of a standard Normal baseline.
+  monotonic_saturation:
+    equation: M(z)=tanh(z)/0.6279287303491069
+    mean: 0
+    variance: 1
+    interpretation: Monotone bounded nonlinear term; unlike the Hermite terms it is intentionally correlated with
+      z.
+  mechanistic_outcome: logit P(Y=1)=alpha+lambda*z+gamma*G(z)+theta_age*age_std+theta_sex*sex+beta*w
+prevalence_calibration:
+  mechanistic_scenarios:
+    method: Deterministic Gauss-Hermite quadrature and bisection for the population expectation.
+    quadrature_nodes_per_normal_dimension: 80
+    integration: Integrate over z and one Normal variable representing theta_age*age_std + beta*w; average exactly
+      over the Bernoulli sex distribution.
+    bisection_lower: -30.0
+    bisection_upper: 30.0
+    absolute_probability_tolerance: 1.0e-12
+    maximum_iterations: 300
+    scope: One fixed alpha per scenario, shared by performance training, performance evaluation and study-decision
+      cohorts.
+  empirical_anchor:
+    method: Reuse the accepted v1.1.0 alpha and parameter object without recalibration.
+    anchor_path: ../05_anchor/empirical_anchor_parameters_v1.1.0.json
+    expected_anchor_sha256: e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97
+study_decision_layer:
+  scope_modules:
+  - primary_mechanistic
+  - empirical_anchor
+  other_modules: Performance and oracle-adequacy sensitivities only; no repeated-study decision state is assigned.
+  cohort:
+    folds: 5
+    splitter: StratifiedGroupKFold
+    same_folds_all_arms: true
+    clustering_reference: 3472 episodes, 3461 patients, 11 duplicate-patient episodes
+    scaling_rule: duplicate_episodes = floor(study_episodes*11/3472 + 0.5); study_patients = study_episodes-duplicate_episodes
+  bootstrap:
+    method: Paired nonparametric patient-cluster bootstrap using cluster multiplicity weights.
+    replicates: 2000
+    interval: Unadjusted 2.5th and 97.5th percentiles of valid paired contrasts.
+    minimum_valid_draw_fraction: 0.95
+  net_benefit_thresholds:
+  - 0.05
+  - 0.1
+  - 0.2
+  auroc_gate:
+    candidate: X2
+    comparators:
+    - L
+    - A0
+    worthwhileness_threshold: 0.02
+    pass_rule: Point AUROC difference >=0.020 and paired bootstrap 95% lower bound >0.
+  decision_state_hierarchy:
+  - rank: 1
+    state: candidate_below_A0
+    rule: Point AUROC(X2)-AUROC(A0) < 0.
+  - rank: 2
+    state: metric_domains_disagree
+    rule: Assign when X2 passes A0 by AUROC but at least one secondary domain is significantly adverse; when X2
+      does not pass A0 but all three secondary domains are significantly favourable; or when X2 passes A0 but not
+      L. AUPRC is favourable/adverse when its paired 95% interval is wholly above/below zero. The proper-score domain
+      is favourable/adverse only when both oriented Brier and log-loss intervals are wholly above/below zero. The
+      net-benefit domain is favourable/adverse when at least two of three threshold-specific intervals are wholly
+      above/below zero.
+  - rank: 3
+    state: passes_against_L_and_A0
+    rule: Both AUROC gates pass.
+  - rank: 4
+    state: passes_against_L_only
+    rule: The L AUROC gate passes and the A0 gate does not.
+  - rank: 5
+    state: passes_against_neither
+    rule: All remaining valid replicates.
+  reporting: Store the final exclusive state and all underlying gate/domain flags so no information is lost.
+adaptive_monte_carlo:
+  minimum_successful_replicates: 100
+  batch_size: 50
+  maximum_successful_replicates: 1000
+  mean_contrast_mcse: sample standard deviation divided by square root of successful replicates
+  decision_probability_mcse: Jeffreys-stabilised Bernoulli MCSE sqrt(p_tilde*(1-p_tilde)/n), p_tilde=(k+0.5)/(n+1),
+    evaluated for all five exclusive states in decision-scope scenarios.
+  stop_when_all:
+  - Every primary AUROC mean-contrast MCSE <=0.001.
+  - Oracle AUROC gap MCSE <=0.0005.
+  - In decision-scope scenarios, every decision-state probability MCSE <=0.01.
+  primary_auroc_contrasts:
+  - A0-L
+  - X0-A0
+  - X1-X0
+  - X2-X1
+  - A1-A0
+  - A2-A1
+  - proxy_interaction
+  - signal_interaction
+  maximum_rule: Stop at 1000 successful replicates, retain the cell, report achieved MCSE and flag maximum-run imprecision.
+failure_and_replacement:
+  logistic_nonconvergence: One deterministic retry at max_iter 10000; a second convergence warning invalidates the
+    attempt.
+  xgboost_exception: Invalidates the attempt; no hyperparameter change.
+  metric_failure: Undefined or non-finite required metric invalidates the attempt.
+  maximum_replacement_indices_per_replicate: 3
+  replacement_rule: Re-derive every component seed with replacement_index 1, 2 or 3; retain every failed attempt.
+  cell_failure_gate:
+    evaluate_after_attempts: 100
+    invalid_attempt_fraction_strictly_greater_than: 0.01
+    response: Stop the scenario, mark it invalid and preserve all valid and failed records.
+seed_compatibility:
+  committed_seed_type: unsigned 64-bit integer
+  library_seed_mapping: library_seed32 = seed64 mod (2^32-1); map zero to one
+  numpy: Use committed uint64 directly.
+  scikit_learn_and_xgboost: Use the frozen library_seed32 mapping.
+  child_streams: first 8 bytes, big endian, of SHA256(parent_seed64 + "|" + child_label)
+  audit: The final seed index stores both committed seed64 values and the mapped model/fold seed32 values.
+checkpoint_and_resume:
+  atomicity: Write temporary file, fsync and rename after each completed batch.
+  scenario_files:
+  - checkpoint.json
+  - replicate_records.jsonl
+  - failure_records.jsonl
+  resume_rule: Verify protocol hash, code-manifest hash, seed-branch identifier and scenario definition hash before
+    appending.
+  finalisation: Consolidate only after all requested scenarios are terminal; preserve the checkpoint directory in
+    the deposition package.
+  final_seed_receipt: The receipt is opened before final seed derivation and updated to EXECUTION_COMPLETE, EXECUTION_TERMINATED_WITH_FAILURE
+    or EXECUTION_INTERRUPTED_OR_EXCEPTION. It is not stored in the source seed registry and is covered by the final
+    package manifest.
+standard_outputs:
+  directory: 08_results
+  files:
+  - FINAL_SEED_USE_RECEIPT_v1.2.0.json
+  - replicate_results_v1.2.0.jsonl.gz
+  - all_prespecified_scenario_results_v1.2.0.csv
+  - decision_probabilities_v1.2.0.csv
+  - failure_log_v1.2.0.csv
+  - final_execution_metadata_v1.2.0.json
+  - final_execution_validation_v1.2.0.json
+  scenario_result_schema: Long format. Every scenario is self-describing through its frozen definition fields. Rows
+    include every arm metric, every stored ordered and factorial contrast, oracle diagnostics with undefined counts
+    retained, decision-state and domain probabilities, and the across-study distributions of paired-bootstrap points
+    and interval limits.
+  replicate_schema: One canonical JSON object per successful replicate, containing all eight-arm metrics, calibration,
+    net benefit, ordered and factorial contrasts, oracle diagnostics, decision-layer bootstrap output when in scope,
+    seeds and scenario-definition hash.
+  validation: The runner generates the final validation object directly from the completed checkpoint and machine-output
+    inventory. It checks all 100 scenario summaries, module counts, at least 100 successful replicates per completed
+    cell, record-count consistency, the final seed-use receipt and all standardized output files.
+  null_and_adverse_policy: Null, negative, sign-reversed, undefined-ratio, failed-fit, maximum-run-imprecise and
+    spline-inadequate results remain in outputs.
+pilot_test_contract:
+  namespace: pilot.execution_completion
+  may_read_final_seed_index: false
+  small_profile:
+    successful_replicates: 2
+    batch_size: 1
+    performance_training_n: 180
+    performance_evaluation_n: 360
+    study_episodes: 180
+    folds: 3
+    bootstrap_replicates: 24
+    xgboost_n_estimators: 12
+  required_equivalence_tests:
+  - serial versus two-worker execution produces byte-equivalent canonical scientific records after sorting
+  - interrupted after one batch then resumed produces byte-equivalent canonical scientific records to uninterrupted
+    execution
+  production_smoke_test:
+    final_seed_branch: prohibited
+    pilot_namespace_only: true
+    requirement: Execute one complete replicate with production learner hyperparameters, five folds and the full
+      output schema; bootstrap count may be reduced to 50 because bootstrap-count handling is separately unit-tested
+      at 2000.
+final_branch_execution:
+  scope: The final seed branch must execute the complete explicit 100-scenario registry; module or scenario subsets
+    are prohibited.
+  order:
+  - primary_mechanistic
+  - proxy_sensitivity
+  - signal_contamination
+  - one_factor
+  - empirical_anchor
+  parallelism: Parallel execution is permitted only among scenarios within the current module; no later module starts
+    until the current module is terminal.
+  confirmation_literal: EXECUTE_FROZEN_CKD_COMPARATOR_V1_2_0
+  seed_use_receipt: Create 08_results/FINAL_SEED_USE_RECEIPT_v1.2.0.json atomically before the first final seed
+    is derived. A pre-existing completed receipt prohibits a second run; an interrupted receipt permits only identity-validated
+    resume.
+  pilot_controls_prohibited:
+  - partial scenario selection
+  - non-production profile
+  - stop-after-batches

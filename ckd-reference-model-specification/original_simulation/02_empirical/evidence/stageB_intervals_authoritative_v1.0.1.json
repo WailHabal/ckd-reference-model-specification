@@ -1,0 +1,137 @@
+{
+  "object_name": "Authoritative paired Stage B interval evidence amendment",
+  "package_version": "1.0.1",
+  "protocol_version": "1.0",
+  "date": "2026-08-22",
+  "status": "INCORPORATED FROM SUPPLIED SEALED-OOF RECOMPUTATION SUMMARY; PATIENT-LEVEL ARRAYS REMAIN CONTROLLED",
+  "provenance": {
+    "authoritative_terminal_package": "Aim1_Terminal_Gate_Package_v1.0.zip",
+    "authoritative_terminal_package_sha256": "e270be4edbdbf742abf454b46491ba0cec4b384c3d9b547deeffed4e8b9ec943",
+    "reported_internal_prediction_objects": [
+      "pred_primary_oof_M0_spline.npz",
+      "pred_primary_oof_M1_xgb_renal.npz",
+      "pred_primary_oof_M2_xgb_full.npz"
+    ],
+    "reported_bootstrap_framework": "04_bootstrap_one.py",
+    "bootstrap_seed": 20260819,
+    "bootstrap_replicates": 2000,
+    "resampling_unit": "patient cluster",
+    "attached_outer_archive": "files(2).zip",
+    "attached_outer_archive_sha256": "7da830958d7f48490d2c6a6df781a66c69399e21d2fb4af39b3bff60319eab7f",
+    "attached_inner_archive_sha256": "e6453c7f2aeaebbef7da381fe9a192649d8fc68505b1b322a9f5f7ec736aded6",
+    "source_stageB_json_sha256": "fe8dbcadc9fec8df57dfaad32c726ec88305965d8b95874f8d20320c41d29ab5",
+    "source_calibration_object_sha256": "9a6d79218ab1cddf672e8e56af019c549d392a8c086af18a6d61a779cbc9ef0e",
+    "source_reduced_specification_sha256": "be5e52a13489bd69263a28e96e394aff6e4cc3ed21fdd8f82842a98177c016f3",
+    "source_stageC_script_sha256": "693cece9a4d0bb7991d4dbc3d087eb909d71ca20fd80cc22630fcf326b27b17f",
+    "source_readme_sha256": "7676a53f5fd241127b5accbbab69445ee0865fbb5b07e1e3af09cdf438c606df",
+    "patient_level_arrays_in_public_package": false,
+    "independent_npz_reexecution_in_current_environment": false,
+    "note": "This public package incorporates the supplied hash-backed aggregate summary of a recomputation from sealed OOF predictions. It does not redistribute or claim to have re-opened the patient-level arrays in the present environment."
+  },
+  "accepted_material": [
+    "B-S and F-B paired patient-cluster bootstrap intervals for AUROC, Brier score, and log loss",
+    "bootstrap seed 20260819 and 2,000-replicate provenance",
+    "sealed OOF performance-ladder values required by the NPZ audit gate"
+  ],
+  "not_adopted": [
+    {
+      "item": "Stage C panel calibration",
+      "reason": "It aggregated laboratory values by calendar day and therefore did not enforce the terminal requirement that every predictor be available at or before the exact index timestamp."
+    },
+    {
+      "item": "median absolute panel-baseline correlation of 0.130 as empirical rho_P",
+      "reason": "The synthetic rho_P parameter describes designated proxy channels, whereas 0.130 was the median across a heterogeneous surrogate panel. The estimands are not equivalent."
+    },
+    {
+      "item": "abbreviated attached Stage D specification",
+      "reason": "The existing v1.0 human and machine protocol is more complete and correctly defines A1/A2 and X1/X2 by information set rather than by unspecified levels of flexibility."
+    },
+    {
+      "item": "relaxed AUROC-contrast MCSE target of 0.004",
+      "reason": "The governing v1.0 protocol retains the tighter prespecified target of 0.001."
+    }
+  ],
+  "reporting_rule": {
+    "manuscript_display_precision": "four decimal places for AUROC contrasts; five decimal places where useful for proper scores",
+    "interval_source": "supplied sealed-OOF patient-cluster bootstrap summary",
+    "bootstrap_fraction_note": "Fields named prob_gt_0 in the source JSON are fractions of bootstrap replicates above zero, not posterior probabilities and not inferential probabilities of a true positive effect."
+  },
+  "sealed_oof_validation_targets": {
+    "AUROC": {
+      "S": 0.7153491113133355,
+      "B": 0.7078083707467117,
+      "F": 0.7245113314685409
+    },
+    "Brier": {
+      "S": 0.09189186501334244,
+      "B": 0.09363980530284861,
+      "F": 0.09223403396515757
+    },
+    "log_loss": {
+      "S": 0.3176109896383341,
+      "B": 0.3247166248072831,
+      "F": 0.3209735258926698
+    }
+  },
+  "contrasts": {
+    "B-S": {
+      "description": "Baseline learner contrast: renal XGBoost minus spline logistic",
+      "sealed_oof_point_auroc": -0.007540740566623794,
+      "terminal_aggregate_point_auroc": -0.007539542768195795,
+      "auroc": {
+        "bootstrap_mean": -0.007567126207766917,
+        "ci_lower": -0.025867069058943693,
+        "ci_upper": 0.009572242962387723,
+        "bootstrap_fraction_above_zero": 0.206
+      },
+      "brier": {
+        "sealed_oof_point": 0.0017479402895061724,
+        "bootstrap_mean": 0.0017807087817642033,
+        "ci_lower": -0.00017313156912010934,
+        "ci_upper": 0.0038505059421134443,
+        "bootstrap_fraction_above_zero": 0.9665
+      },
+      "log_loss": {
+        "sealed_oof_point": 0.007105635168948965,
+        "bootstrap_mean": 0.007168109140575934,
+        "ci_lower": 0.00021664619957611627,
+        "ci_upper": 0.014454784099257902,
+        "bootstrap_fraction_above_zero": 0.9785
+      }
+    },
+    "F-B": {
+      "description": "Within-XGBoost panel-addition contrast: full XGBoost minus renal XGBoost",
+      "sealed_oof_point_auroc": 0.016702960721829196,
+      "terminal_aggregate_point_auroc": 0.016695469514574457,
+      "auroc": {
+        "bootstrap_mean": 0.016773725503175824,
+        "ci_lower": -0.006864025518445479,
+        "ci_upper": 0.039277015622737034,
+        "bootstrap_fraction_above_zero": 0.9245,
+        "governing_terminal_interval_previously_reported": [
+          -0.0068521,
+          0.0392967
+        ]
+      },
+      "brier": {
+        "sealed_oof_point": -0.001405771337691042,
+        "bootstrap_mean": -0.0014083661153521817,
+        "ci_lower": -0.004318181308973009,
+        "ci_upper": 0.0014534148920868882,
+        "bootstrap_fraction_above_zero": 0.168
+      },
+      "log_loss": {
+        "sealed_oof_point": -0.0037430989146132743,
+        "bootstrap_mean": -0.003724818978398732,
+        "ci_lower": -0.013803502168279934,
+        "ci_upper": 0.006259131896049471,
+        "bootstrap_fraction_above_zero": 0.241
+      }
+    }
+  },
+  "micro_reconciliation": {
+    "B-S_absolute_difference_between_sealed_OOF_and_terminal_aggregate_points": 1.1977984279987197e-06,
+    "F-B_absolute_difference_between_sealed_OOF_and_terminal_aggregate_points": 7.491207254739507e-06,
+    "interpretation": "Both differences are below 1e-5 and do not alter four-decimal reporting, the ordered interpretation, or any decision. Both source representations are retained."
+  }
+}

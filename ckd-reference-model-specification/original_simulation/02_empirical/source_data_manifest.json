@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "file": "QUANZHOU_Complete_dataset.zip",
+    "bytes": 164836877,
+    "sha256": "4ded46aeb73aaf3fba9b912b142e44c3f7a765685e734d2af75d664a2778cfa1"
+  },
+  "members": [
+    {
+      "file": "2型糖尿病病人.csv",
+      "bytes": 777734,
+      "sha256": "d287d7142642b2bec61a1d70f4a506785360d78dece8273193ba96e30beb58a8"
+    },
+    {
+      "file": "医嘱.csv",
+      "bytes": 32195709,
+      "sha256": "af648a967afb1f1bd11085f0052252ad8868d7b5311c9711e9cea03e110a0555"
+    },
+    {
+      "file": "检验.csv",
+      "bytes": 100719850,
+      "sha256": "f4adfe6981c030623725530afc6dd794895e8d7b47224825deb85ec1cce5417e"
+    },
+    {
+      "file": "诊断.csv",
+      "bytes": 4442083,
+      "sha256": "0808376d7f517285e27809eb5a6ebe9696f631b3d9fcb0d4f81b4ac64a9dfab4"
+    },
+    {
+      "file": "门诊医嘱.csv",
+      "bytes": 78154,
+      "sha256": "394d20f5bad990c086c14fbf523aa5b58439bd6fb49fd21c10ddb44c79785695"
+    },
+    {
+      "file": "门诊检验.csv",
+      "bytes": 22748066,
+      "sha256": "2825b655d4f86c0da74157dec73a923370d9e07cbd524bc773ef53d1cfb488f9"
+    },
+    {
+      "file": "门诊诊断.csv",
+      "bytes": 3874105,
+      "sha256": "99d747b5b11da2068eef4a4ed8035dddecdeb0f3f32d88087d70e3b6d269f00a"
+    }
+  ]
+}

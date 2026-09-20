@@ -1,0 +1,70 @@
+{
+  "analysis": "Exploratory empirical paired noise-decoupling experiment",
+  "original_manuscript_analysis_modified": false,
+  "patient_data_used": true,
+  "created_utc": "2026-09-18T19:12:25.163021+00:00",
+  "master_seed": 2026091811,
+  "fold_seed": 2026091802,
+  "outer_bootstrap_resamples": 200,
+  "point_antithetic_pairs": 100,
+  "bootstrap_antithetic_pairs": 10,
+  "point_perturbations_per_positive_sd": 200,
+  "bootstrap_perturbations_per_positive_sd": 20,
+  "noise_sds": [
+    0.07,
+    0.08,
+    0.09,
+    0.103,
+    0.11,
+    0.12,
+    0.13
+  ],
+  "secondary_raw_age_sex_sds": [
+    0.07,
+    0.103,
+    0.13
+  ],
+  "unperturbed_control": true,
+  "thresholds": {
+    "primary": 0.2855014339718804,
+    "reference_change": 0.15272108701766393
+  },
+  "primary_models": "L2 logistic on log(index eGFR): linear vs cubic quantile B-spline; no age/sex, matching earlier narrow empirical PNDT runner.",
+  "secondary_models": "New L2 logistic fits on exp(perturbed log index eGFR), age and sex: linear vs spline eGFR. Not a replay of sealed L/S predictions.",
+  "spline": {
+    "n_knots": 5,
+    "degree": 3,
+    "include_bias": false,
+    "extrapolation": "constant",
+    "placement": "training-fold weighted quantiles"
+  },
+  "logistic": {
+    "C": 1.0,
+    "intercept_penalized": false,
+    "solver": "batch independent damped Newton, sklearn lbfgs validated",
+    "tol_mean_gradient": 1e-10,
+    "max_iter": 80
+  },
+  "standardization": "weighted training-fold standardization; sex left unscaled in secondary models",
+  "group_cv": "Five fixed shuffled GroupKFold folds shared across arms, outcomes, noise levels, and patient bootstraps. Duplicate patient copies remain in original fold.",
+  "bootstrap": "Sample 3461 patient groups with replacement; group multiplicity weights; refit transformations and models for each randomized outcome. No discarded patients.",
+  "randomisation": "Independent standard-normal noise per episode. Same base noise across levels, thresholds and encodings; paired +/- signs for exact marginal event-rate balance. Bootstrap duplicates share the same per-episode draw. Draws independent across outer replicates.",
+  "estimand": "Mean cross-validated performance across artificial noise draws conditional on cohort and injected SD; paired shared-minus-separated spline advantage.",
+  "uncertainty": "Patient-cluster percentile intervals of refitted mean statistics (200 bootstraps), conditional on cohort, fixed folds, error assumption. 20 draws per bootstrap leave residual randomization error, separately quantified; MCSE based on independent antithetic pair means.",
+  "no_gate": "No 0.020 study gate and no false-positive/attribution rate calculated.",
+  "no_eligibility_reapplication": "All selected pairs retained after perturbation, including perturbed eGFR outside 5-250. Primary and RCV thresholds fixed.",
+  "restriction": "Injected SDs are sensitivity settings, not estimates or confidence limits for measurement error. No choice based on curve flattening.",
+  "panel": "No laboratory panel fitted or substituted; manifest not needed for this baseline-only diagnostic.",
+  "cohort_source_archive": "QUANZHOU_Complete_dataset(1).zip",
+  "source_archive_sha256": "4ded46aeb73aaf3fba9b912b142e44c3f7a765685e734d2af75d664a2778cfa1",
+  "cohort_pickle_sha256": "42f4d239b52d8309fc03a8956d4459417ed80342f84d32d9e5e8337765a427f5",
+  "expected_cohort": {
+    "episodes": 3472,
+    "patients": 3461,
+    "events": 386,
+    "events_rcv": 1019,
+    "female_episodes": 1209
+  },
+  "precision_plan": "Fixed 200 patient bootstraps; no result-driven extension. Report conditional intervals as approximate and disclose inner Monte Carlo variance fraction.",
+  "changes_from_unrun_prior_runner": "Antithetic +/- pairs, 200 rather than 20 full-cohort draws, optimized algebraically equivalent logistic solver, added separate raw-eGFR+age+sex sensitivity; prior seven SDs and 200-refit bootstrap retained."
+}

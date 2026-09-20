@@ -1,0 +1,174 @@
+{
+  "accepted_anchor_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+  "accepted_anchor_version": "1.1.0",
+  "execution_control": {
+    "interruption_resume_equivalence": {
+      "commands": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0/04_implementation/run_final_simulation.py",
+            "--package",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+            "--output-dir",
+            "/tmp/ckd_a004_exec_83a8q6sz/full",
+            "--seed-branch",
+            "pilot",
+            "--profile",
+            "small",
+            "--workers",
+            "1",
+            "--scenario-ids",
+            "one_missingness_empirical_like_MCAR"
+          ],
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "993125dd2cf499e28b32ec8e2da6316e4c21ff77611023f639cfc11253762908"
+        },
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0/04_implementation/run_final_simulation.py",
+            "--package",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+            "--output-dir",
+            "/tmp/ckd_a004_exec_83a8q6sz/resumed",
+            "--seed-branch",
+            "pilot",
+            "--profile",
+            "small",
+            "--workers",
+            "1",
+            "--scenario-ids",
+            "one_missingness_empirical_like_MCAR",
+            "--stop-after-batches",
+            "1"
+          ],
+          "returncode": 75,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0/04_implementation/run_final_simulation.py",
+            "--package",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+            "--output-dir",
+            "/tmp/ckd_a004_exec_83a8q6sz/resumed",
+            "--seed-branch",
+            "pilot",
+            "--profile",
+            "small",
+            "--workers",
+            "1",
+            "--scenario-ids",
+            "one_missingness_empirical_like_MCAR",
+            "--resume"
+          ],
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "993125dd2cf499e28b32ec8e2da6316e4c21ff77611023f639cfc11253762908"
+        }
+      ],
+      "pass": true,
+      "record_count": 2,
+      "resumed_canonical_sha256": "9593e2ee5e9a58408a9f604f2ff9e78f51dcfc36469c3deb2129639c6ca2d3ca",
+      "uninterrupted_canonical_sha256": "9593e2ee5e9a58408a9f604f2ff9e78f51dcfc36469c3deb2129639c6ca2d3ca"
+    },
+    "report_sha256": "fe31459af959be62009aef70067fa68dbbdebb3d99d203cbd9452e29c284f111",
+    "serial_parallel_equivalence": {
+      "commands": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0/04_implementation/run_final_simulation.py",
+            "--package",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+            "--output-dir",
+            "/tmp/ckd_a004_exec_83a8q6sz/serial",
+            "--seed-branch",
+            "pilot",
+            "--profile",
+            "small",
+            "--workers",
+            "1",
+            "--scenario-ids",
+            "primary_g0p5_b0p4",
+            "one_missingness_baseline_dependent_MAR"
+          ],
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "356dd6d362684544d0642b9621108e4859df269d955d775758ab814f34a6a299"
+        },
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0/04_implementation/run_final_simulation.py",
+            "--package",
+            "/mnt/data/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+            "--output-dir",
+            "/tmp/ckd_a004_exec_83a8q6sz/parallel",
+            "--seed-branch",
+            "pilot",
+            "--profile",
+            "small",
+            "--workers",
+            "2",
+            "--scenario-ids",
+            "primary_g0p5_b0p4",
+            "one_missingness_baseline_dependent_MAR"
+          ],
+          "returncode": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "356dd6d362684544d0642b9621108e4859df269d955d775758ab814f34a6a299"
+        }
+      ],
+      "parallel_canonical_sha256": "148e894ffee098f44eeb5142389474738687295e325a5f3b7d036ddec7b0c35e",
+      "pass": true,
+      "record_count": 4,
+      "serial_canonical_sha256": "148e894ffee098f44eeb5142389474738687295e325a5f3b7d036ddec7b0c35e"
+    },
+    "status": "PASS"
+  },
+  "final_scientific_execution_authorised_by_this_gate": false,
+  "final_scientific_seed_branch_used": false,
+  "final_seed_index_read_during_tests": false,
+  "final_seed_materialisation_authorised": true,
+  "next_operation": "Hash the complete v1.2.0 governing protocol and executing code, commit that manifest, then derive and freeze a new final seed branch.",
+  "object_name": "A-004 pre-final-seed test gate",
+  "production_profile_smoke": {
+    "bootstrap_replicates": 50,
+    "estimand_groups": [
+      "arm_metric",
+      "decision_domain",
+      "decision_flag",
+      "decision_state",
+      "oracle_diagnostic",
+      "ordered_or_factorial_contrast",
+      "study_bootstrap"
+    ],
+    "long_result_rows": 167,
+    "machine_validation_status": "PASS",
+    "performance_evaluation_n": 20000,
+    "performance_training_n": 3472,
+    "replicate_output_sha256": "31a5c7178890a5ddfde727d628806a9ed17dbdb471a3ee41f8d24af2ce9d41e6",
+    "scenario_id": "primary_g0p5_b0p4",
+    "scenario_output_sha256": "d049aa3eba605da13359954101fdfb4db7e00385320bf9df4cdab236ad7c5229",
+    "seed_branch": "pilot",
+    "status": "PASS",
+    "study_folds": 5,
+    "successful_replicates": 1
+  },
+  "purpose": "Hard stop/go gate before creation of the v1.2.0 final scientific seed branch.",
+  "pytest": {
+    "console_sha256": "a2e1820a4214cf5c1a89f120d9b36a4041e11b592c83c3d5b0c950190a8b9fea",
+    "passed": 18,
+    "report_sha256": "cd8da205b442c29dbddb13fadeff9ddb07f3e74ed04c1f2ed542deb355438691",
+    "status": "PASS",
+    "total": 18
+  },
+  "scientific_protocol_version": "1.2.0",
+  "status": "PASS",
+  "version": "1.2.0"
+}

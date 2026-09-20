@@ -1,0 +1,16 @@
+{
+  "confirmation_literal_verified": true,
+  "execution_identity": "366c79eae56ddb4c23510e7e9ce6d1624e56def0d4f96776ce6c4aab2dc8df9b",
+  "final_execution_validation_status": "PASS",
+  "final_scientific_seeds_used": true,
+  "final_seed_index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+  "final_seed_registry_file": "06_seeds\\final_seed_registry_v1.2.0.json",
+  "final_seed_registry_sha256": "444a5f94aeb1190089c13c9c794fac8031d5071cf60b0fac18daa361898fb799",
+  "last_updated_at_utc": "2026-08-26T10:17:28+00:00",
+  "object_name": "Final scientific seed-use receipt",
+  "opened_at_utc": "2026-08-24T21:55:06+00:00",
+  "pre_final_seed_protocol_and_code_manifest_sha256": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+  "scenario_registry_sha256": "7bcabe6921660c92da1eb06fd0883600e99014afb676a0c98943a80be74db6da",
+  "schema_version": "1.2.0",
+  "status": "EXECUTION_COMPLETE"
+}

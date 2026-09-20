@@ -1,0 +1,42 @@
+{'stage': 'All source eGFR', 'records': 26056, 'patients': 9645}
+{'stage': 'Valid time and eGFR 5<x<250', 'records': 25502, 'patients': 9612}
+{'stage': 'Age 18-100', 'records': 25487, 'patients': 9608}
+{'stage': 'Strictly later valid eGFR', 'records': 15879, 'patients': 5642}
+{'stage': 'Within 168 hours', 'records': 11620, 'patients': 4542}
+{'stage': 'No renal history in preceding 90 days', 'records': 3472, 'patients': 3461}
+{
+  "episodes": 3472,
+  "patients": 3461,
+  "events": 386,
+  "events_rcv": 1019,
+  "female_episodes": 1209,
+  "age_quartiles": [
+    55.634679934469034,
+    65.12576262136537,
+    73.4369103242959
+  ],
+  "index_egfr_quartiles": [
+    51.1575,
+    80.06,
+    100.725
+  ],
+  "lag_days_quartiles": [
+    0.7439467592592592,
+    1.0671643518518517,
+    3.4200491898148146
+  ],
+  "group_sizes": {
+    "1": 3450,
+    "2": 11
+  },
+  "source_labs": 1476706
+}
+            size  sum      mean
+numeric                        
+[5, 30)      457   64  0.140044
+[30, 45)     282   69  0.244681
+[45, 60)     375   76  0.202667
+[60, 75)     449   69  0.153675
+[75, 90)     536   55  0.102612
+[90, 120)   1157   37  0.031979
+[120, 250)   216   16  0.074074

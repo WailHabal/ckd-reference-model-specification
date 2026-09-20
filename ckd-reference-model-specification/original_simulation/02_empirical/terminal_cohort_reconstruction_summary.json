@@ -1,0 +1,305 @@
+{
+  "episodes": 3472,
+  "patients": 3461,
+  "primary_events": 386,
+  "prevalence": 0.11117511520737328,
+  "age": {
+    "median": 65.127099933479,
+    "q25": 55.635822353819215,
+    "q75": 73.438418300031,
+    "mean": 64.47243708953906,
+    "sd": 12.659855222386458,
+    "quantile_grid": [
+      {
+        "probability": 0.0,
+        "value": 19.78314477266372
+      },
+      {
+        "probability": 0.01,
+        "value": 31.512628391043595
+      },
+      {
+        "probability": 0.025,
+        "value": 37.17005883125214
+      },
+      {
+        "probability": 0.05,
+        "value": 41.99376604717718
+      },
+      {
+        "probability": 0.1,
+        "value": 47.795597201529475
+      },
+      {
+        "probability": 0.15,
+        "value": 51.411537782546304
+      },
+      {
+        "probability": 0.2,
+        "value": 54.05942364142139
+      },
+      {
+        "probability": 0.25,
+        "value": 55.635822353819215
+      },
+      {
+        "probability": 0.3,
+        "value": 58.426464216189196
+      },
+      {
+        "probability": 0.35,
+        "value": 60.1872949326665
+      },
+      {
+        "probability": 0.4,
+        "value": 62.1572779969371
+      },
+      {
+        "probability": 0.45,
+        "value": 63.62500910259014
+      },
+      {
+        "probability": 0.5,
+        "value": 65.127099933479
+      },
+      {
+        "probability": 0.55,
+        "value": 66.95815506041268
+      },
+      {
+        "probability": 0.6,
+        "value": 68.58365372549288
+      },
+      {
+        "probability": 0.65,
+        "value": 70.05673962586755
+      },
+      {
+        "probability": 0.7,
+        "value": 71.74286557206159
+      },
+      {
+        "probability": 0.75,
+        "value": 73.438418300031
+      },
+      {
+        "probability": 0.8,
+        "value": 75.7064599077883
+      },
+      {
+        "probability": 0.85,
+        "value": 77.88466979478879
+      },
+      {
+        "probability": 0.9,
+        "value": 80.49565001398108
+      },
+      {
+        "probability": 0.95,
+        "value": 83.66822148412813
+      },
+      {
+        "probability": 0.975,
+        "value": 86.1092451054842
+      },
+      {
+        "probability": 0.99,
+        "value": 89.05747647649873
+      },
+      {
+        "probability": 1.0,
+        "value": 97.2258868980756
+      }
+    ]
+  },
+  "women": {
+    "n": 1209,
+    "pct": 34.82142857142857
+  },
+  "index_egfr": {
+    "median": 80.06,
+    "q25": 51.1575,
+    "q75": 100.725,
+    "mean": 74.95420506912443,
+    "sd": 33.91175027798123,
+    "min": 5.01,
+    "max": 237.45,
+    "quantiles": {
+      "0.01": 6.17,
+      "0.05": 12.020999999999999,
+      "0.1": 24.192,
+      "0.25": 51.1575,
+      "0.5": 80.06,
+      "0.75": 100.725,
+      "0.9": 114.88600000000001,
+      "0.95": 121.93900000000001,
+      "0.99": 139.0219
+    },
+    "quantile_grid": [
+      {
+        "probability": 0.0,
+        "value": 5.01
+      },
+      {
+        "probability": 0.01,
+        "value": 6.17
+      },
+      {
+        "probability": 0.025,
+        "value": 7.71775
+      },
+      {
+        "probability": 0.05,
+        "value": 12.020999999999999
+      },
+      {
+        "probability": 0.1,
+        "value": 24.192
+      },
+      {
+        "probability": 0.15,
+        "value": 32.8865
+      },
+      {
+        "probability": 0.2,
+        "value": 42.938
+      },
+      {
+        "probability": 0.25,
+        "value": 51.1575
+      },
+      {
+        "probability": 0.3,
+        "value": 57.613
+      },
+      {
+        "probability": 0.35,
+        "value": 63.627
+      },
+      {
+        "probability": 0.4,
+        "value": 69.204
+      },
+      {
+        "probability": 0.45,
+        "value": 74.96
+      },
+      {
+        "probability": 0.5,
+        "value": 80.06
+      },
+      {
+        "probability": 0.55,
+        "value": 84.8505
+      },
+      {
+        "probability": 0.6,
+        "value": 89.612
+      },
+      {
+        "probability": 0.65,
+        "value": 93.433
+      },
+      {
+        "probability": 0.7,
+        "value": 96.90199999999999
+      },
+      {
+        "probability": 0.75,
+        "value": 100.725
+      },
+      {
+        "probability": 0.8,
+        "value": 104.48
+      },
+      {
+        "probability": 0.85,
+        "value": 108.97049999999999
+      },
+      {
+        "probability": 0.9,
+        "value": 114.88600000000001
+      },
+      {
+        "probability": 0.95,
+        "value": 121.93900000000001
+      },
+      {
+        "probability": 0.975,
+        "value": 128.25225
+      },
+      {
+        "probability": 0.99,
+        "value": 139.0219
+      },
+      {
+        "probability": 1.0,
+        "value": 237.45
+      }
+    ]
+  },
+  "confirmation_interval_days": {
+    "median": 1.0671643518518519,
+    "q25": 0.7439467592592592,
+    "q75": 3.4200491898148146
+  },
+  "egfr_bands": [
+    {
+      "band": "5-<30",
+      "episodes": 457,
+      "events": 64,
+      "prevalence": 0.1400437636761488
+    },
+    {
+      "band": "30-<45",
+      "episodes": 282,
+      "events": 69,
+      "prevalence": 0.24468085106382978
+    },
+    {
+      "band": "45-<60",
+      "episodes": 375,
+      "events": 76,
+      "prevalence": 0.20266666666666666
+    },
+    {
+      "band": "60-<75",
+      "episodes": 449,
+      "events": 69,
+      "prevalence": 0.15367483296213807
+    },
+    {
+      "band": "75-<90",
+      "episodes": 536,
+      "events": 55,
+      "prevalence": 0.10261194029850747
+    },
+    {
+      "band": "90-<120",
+      "episodes": 1157,
+      "events": 37,
+      "prevalence": 0.03197925669835782
+    },
+    {
+      "band": "120-<250",
+      "episodes": 216,
+      "events": 16,
+      "prevalence": 0.07407407407407407
+    }
+  ],
+  "rules": {
+    "adult_age_years": "18 to 100 inclusive",
+    "index_egfr": "5 < eGFR < 250",
+    "confirming_measurement": "first valid eGFR strictly after index and within 7*24 hours",
+    "cold_start": "no prior valid eGFR or positive numeric serum creatinine in preceding 90*24 hours",
+    "event_threshold_log": 0.2855014339718804,
+    "event_ratio_lower": 0.751637263350867,
+    "event_ratio_upper": 1.3304289831798777
+  },
+  "reference_change_outcome": {
+    "events": 1019,
+    "prevalence": 0.29349078341013823,
+    "threshold_ratio_lower": 0.8583690987124464,
+    "threshold_ratio_upper": 1.165
+  }
+}

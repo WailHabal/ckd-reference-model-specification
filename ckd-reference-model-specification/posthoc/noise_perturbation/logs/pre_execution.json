@@ -1,0 +1,12 @@
+{
+  "initialized_utc": "2026-09-18T19:12:25.726700+00:00",
+  "specification_sha256": "f80c671adfa82bf7029ed6bf79f220578a00829979d08eec3e68d4002e276ef2",
+  "code_sha256": {
+    "load_sources.py": "d9acc26f0826dd5877c2ed305888413249d32bed1230bc25f62687c705d0718f",
+    "pndt_core.py": "4ec8cd3430cf9cf03372066ef492c5979cd8c4d09990546e4dae9213e9a0b90a",
+    "reconstruct_cohort.py": "a6028f5b6433fe11169496e6fcf26fc20ef3adce34beaed49dc7d79791c38ea6",
+    "run_clinical.py": "ced43d804de1703ee5000a58bac14adbc8dd0c2268730d04bae7ff72f9910f7c",
+    "test_engine.py": "cdcf4b0bd0812181fd65de5c4405474052b53eb12ffaf8127cea791d56be1dc7"
+  },
+  "status": "SPECIFIED_BEFORE_EMPIRICAL_PERTURBATION"
+}

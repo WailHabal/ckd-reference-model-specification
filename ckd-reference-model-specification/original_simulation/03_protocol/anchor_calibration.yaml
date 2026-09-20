@@ -1,0 +1,174 @@
+version: 1.1.0
+freeze_status: FROZEN BEFORE CALIBRATION EXECUTION
+target_file: ../02_empirical/empirical_calibration_targets_v1.0.json
+scientific_protocol_amendment: 'A-002: explicit anchor mapping, frozen empirical baseline-shape basis, residual heterogeneity,
+  and computationally bounded deterministic calibration search.'
+stage_0_input_distribution:
+  egfr: piecewise-linear inverse CDF from frozen aggregate quantile grid
+  latent_z: z=-Phi^-1(F_eGFR(eGFR)); larger z indicates worse renal function
+  age: piecewise-linear inverse CDF from frozen aggregate quantile grid
+  age_std: (age-frozen_mean)/frozen_sd
+  sex: Bernoulli at frozen empirical prevalence
+  training_n: 2778
+  evaluation_n: 20000
+  reason_for_training_n: Approximates the 4/5 training fraction used for each empirical out-of-fold prediction.
+  baseline_risk_shape:
+    construction: Frozen seven-band logit event-rate function. Under the frozen eGFR distribution it is decomposed into
+      a reverse-oriented standardized linear eGFR term and a standardized residual nonlinear term orthogonal to that
+      linear term.
+    equation: g_band(eGFR)=logit(p_band); x=-(eGFR-E[eGFR])/SD(eGFR); r=[g_band-a-b*x]/SD(residual); eta includes lambda_anchor*x+gamma_anchor*r.
+    role: Aggregate empirical anchor only; primary mechanistic modules retain lambda*z + gamma*H2(z).
+    oracle: O receives x and r exactly. Fitted L/A0/X0/X2 receive raw eGFR.
+free_parameters:
+  lambda_anchor:
+    lower: 1.5
+    upper: 5.5
+  gamma_anchor:
+    lower: 2.0
+    upper: 7.0
+  tau_U:
+    lower: 6.0
+    upper: 14.0
+  beta:
+    lower: 1.5
+    upper: 4.5
+  rho_W:
+    lower: 0.75
+    upper: 0.99
+  rho_P:
+    lower: 0.0
+    upper: 0.5
+  theta_age:
+    lower: -0.2
+    upper: 0.3
+  theta_sex:
+    lower: -0.2
+    upper: 0.3
+fixed:
+  rho_ZS: 0.0
+  panel_total: 45
+  n_proxy: 10
+  n_noise: 34
+  n_signal: 1
+  model_hyperparameters: model_definitions.yaml
+prevalence_intercept:
+  method: bisection on a common 120000-observation calibration population
+  lower: -15
+  upper: 5
+  absolute_tolerance: 1.0e-10
+  max_iter: 250
+optimizer:
+  pilot_centre:
+    lambda_anchor: 3.6
+    gamma_anchor: 4.4
+    tau_U: 10.0
+    theta_age: 0.1
+    theta_sex: 0.1
+    beta: 3.0
+    rho_W: 0.95
+    rho_P: 0.0
+    status: specified before confirmation; derived only from disjoint pilot seeds
+  stage_1_baseline_sobol:
+    candidates: 32
+    parameters:
+    - lambda_anchor
+    - gamma_anchor
+    - tau_U
+    - theta_age
+    - theta_sex
+    fixed_panel:
+      beta: 3.0
+      rho_W: 0.95
+      rho_P: 0.0
+    common_random_replicates: 3
+    retain: 4
+    seed_namespace: calibration.stage1
+    include_pilot_centre: true
+    evaluation_n: 12000
+  stage_2_joint_sobol:
+    panel_candidates_per_retained_baseline: 8
+    parameters:
+    - beta
+    - rho_W
+    - rho_P
+    common_random_replicates: 3
+    retain: 1
+    seed_namespace: calibration.stage2
+    include_pilot_panel: true
+    evaluation_n: 12000
+  stage_3_local_coordinate:
+    fractions_of_parameter_range:
+    - 0.06
+    - 0.03
+    - 0.015
+    common_random_replicates: 5
+    coordinate_descent_rounds: 3
+    seed_namespace: calibration.stage3
+    evaluation_n: 12000
+  stage_4_confirmation:
+    independent_replicates: 200
+    seed_namespace: calibration.confirmation
+    evaluation_n: 20000
+  stage_3_adjudication:
+    candidates: 5
+    independent_replicates: 30
+    evaluation_n: 20000
+    seed_namespace: calibration.adjudication
+    selection_rule: lowest objective among candidates satisfying hard acceptance; if none pass, lowest objective proceeds
+      only to confirmation and final seeds remain prohibited unless confirmation passes
+objective_components:
+- name: prevalence
+  targets:
+  - prevalence
+  scale: 0.005
+  weight: 1.0
+- name: model_aurocs
+  targets:
+  - L
+  - S
+  - B
+  - F
+  scale: 0.01
+  weight_each: 1.0
+- name: ordered_contrasts
+  targets:
+  - S-L
+  - B-S
+  - F-B
+  scale: 0.008
+  weight_each: 1.0
+- name: brier_scores
+  targets:
+  - L
+  - S
+  - B
+  - F
+  scale: 0.005
+  weight_each: 0.5
+- name: log_losses
+  targets:
+  - L
+  - S
+  - B
+  - F
+  scale: 0.02
+  weight_each: 0.5
+- name: egfr_band_event_rates
+  targets: seven frozen bands
+  scale: max(0.03,2*binomial_standard_error)
+  weight_each: 0.5
+objective: root mean square of weighted standardized component deviations
+hard_acceptance:
+  absolute_prevalence_error_max: 0.005
+  absolute_each_auroc_error_max: 0.01
+  absolute_each_ordered_contrast_error_max: 0.01
+  normalized_objective_rms_max: 1.0
+  required_ordering:
+  - S>L
+  - S>B
+  - F>B
+  failure_rule: Stop before final seeds. Do not widen tolerances or manually select a near miss; create a new protocol
+    version if the target is unattainable.
+oracle_assessment: Apply decision_rules.yaml after confirmation; spline inadequacy is reported and does not trigger retrospective
+  retuning.
+output: empirical_anchor_parameters_v1.1.0.json; hash before any final-evaluation seed is materialised

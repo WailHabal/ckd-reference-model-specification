@@ -1,0 +1,343 @@
+{
+  "object_name": "Quanzhou aggregate-parametric empirical anchor parameters",
+  "version": "1.1.0",
+  "status": "ACCEPTED",
+  "governing_protocol": "03_protocol/simulation_protocol.yaml",
+  "parameters": {
+    "lambda_anchor": 3.6,
+    "gamma_anchor": 4.4,
+    "tau_U": 10.0,
+    "theta_age": 0.1,
+    "theta_sex": 0.1,
+    "beta": 3.0,
+    "rho_W": 0.95,
+    "rho_P": 0.0,
+    "rho_ZS": 0.0,
+    "n_proxy": 10,
+    "n_noise": 34
+  },
+  "alpha": -14.758008312164748,
+  "confirmation_replicates": 200,
+  "confirmation_summary": {
+    "metrics": {
+      "L": {
+        "AUROC": 0.6706364286183079,
+        "AUPRC": 0.1593085521912383,
+        "Brier": 0.09626000642559046,
+        "log_loss": 0.3349835570526263
+      },
+      "A0": {
+        "AUROC": 0.7113195129567434,
+        "AUPRC": 0.20299044686547554,
+        "Brier": 0.09294056022116762,
+        "log_loss": 0.31963165856381176
+      },
+      "X0": {
+        "AUROC": 0.7048258418825958,
+        "AUPRC": 0.19494359093477778,
+        "Brier": 0.094884513579309,
+        "log_loss": 0.3244456052808728
+      },
+      "X2": {
+        "AUROC": 0.720638908099076,
+        "AUPRC": 0.2189574841188918,
+        "Brier": 0.09454795472323894,
+        "log_loss": 0.32561168307690536
+      },
+      "O": {
+        "AUROC": 0.7295651710416544,
+        "AUPRC": 0.21850021850621024,
+        "Brier": 0.09186647143369525,
+        "log_loss": 0.31193057680315817
+      }
+    },
+    "prevalence": 0.11045524999999999,
+    "risk_by_egfr_band": [
+      {
+        "band": "5-<30",
+        "episodes": 533849,
+        "events": 62906,
+        "prevalence": 0.11783481845990158
+      },
+      {
+        "band": "30-<45",
+        "episodes": 316907,
+        "events": 84031,
+        "prevalence": 0.26515981029134733
+      },
+      {
+        "band": "45-<60",
+        "episodes": 429170,
+        "events": 96305,
+        "prevalence": 0.2243982571009157
+      },
+      {
+        "band": "60-<75",
+        "episodes": 523032,
+        "events": 87851,
+        "prevalence": 0.167964866394408
+      },
+      {
+        "band": "75-<90",
+        "episodes": 618774,
+        "events": 64691,
+        "prevalence": 0.1045470559525772
+      },
+      {
+        "band": "90-<120",
+        "episodes": 1323941,
+        "events": 23780,
+        "prevalence": 0.01796152547583314
+      },
+      {
+        "band": "120-<250",
+        "episodes": 254327,
+        "events": 22257,
+        "prevalence": 0.08751331946667086
+      }
+    ],
+    "replicates": 200,
+    "alpha": -14.758008312164748
+  },
+  "objective_rms": 0.3323088442559418,
+  "objective_components": [
+    {
+      "name": "prevalence",
+      "observed": 0.11045524999999999,
+      "target": 0.11117511520737328,
+      "scale": 0.005,
+      "weight": 1.0,
+      "standardized": -0.14397304147465706,
+      "weighted_sq": 0.020728236671463323
+    },
+    {
+      "name": "AUROC_L",
+      "observed": 0.6706364286183079,
+      "target": 0.6762,
+      "scale": 0.01,
+      "weight": 1.0,
+      "standardized": -0.5563571381692167,
+      "weighted_sq": 0.30953326519184093
+    },
+    {
+      "name": "AUROC_S",
+      "observed": 0.7113195129567434,
+      "target": 0.7153474018295017,
+      "scale": 0.01,
+      "weight": 1.0,
+      "standardized": -0.40278888727582896,
+      "weighted_sq": 0.16223888771290043
+    },
+    {
+      "name": "AUROC_B",
+      "observed": 0.7048258418825958,
+      "target": 0.7078078590613059,
+      "scale": 0.01,
+      "weight": 1.0,
+      "standardized": -0.2982017178710161,
+      "weighted_sq": 0.0889242645412251
+    },
+    {
+      "name": "AUROC_F",
+      "observed": 0.720638908099076,
+      "target": 0.7245033285758804,
+      "scale": 0.01,
+      "weight": 1.0,
+      "standardized": -0.38644204768043533,
+      "weighted_sq": 0.14933745621544786
+    },
+    {
+      "name": "S-L",
+      "observed": 0.04068308433843559,
+      "target": 0.0391474018295017,
+      "scale": 0.008,
+      "weight": 1.0,
+      "standardized": 0.19196031361673643,
+      "weighted_sq": 0.03684876200383581
+    },
+    {
+      "name": "B-S",
+      "observed": -0.006493671074147667,
+      "target": -0.0075395427681958,
+      "scale": 0.008,
+      "weight": 1.0,
+      "standardized": 0.13073396175601668,
+      "weighted_sq": 0.01709136875642363
+    },
+    {
+      "name": "F-B",
+      "observed": 0.015813066216480265,
+      "target": 0.0166954695145745,
+      "scale": 0.008,
+      "weight": 1.0,
+      "standardized": -0.11030041226177921,
+      "weighted_sq": 0.012166180945118453
+    },
+    {
+      "name": "Brier_L",
+      "observed": 0.09626000642559046,
+      "target": 0.09631,
+      "scale": 0.005,
+      "weight": 0.5,
+      "standardized": -0.009998714881909176,
+      "weighted_sq": 4.998714964485602e-05
+    },
+    {
+      "name": "Brier_S",
+      "observed": 0.09294056022116762,
+      "target": 0.09189,
+      "scale": 0.005,
+      "weight": 0.5,
+      "standardized": 0.2101120442335236,
+      "weighted_sq": 0.022073535565995086
+    },
+    {
+      "name": "Brier_B",
+      "observed": 0.094884513579309,
+      "target": 0.09364,
+      "scale": 0.005,
+      "weight": 0.5,
+      "standardized": 0.24890271586179846,
+      "weighted_sq": 0.03097628098168959
+    },
+    {
+      "name": "Brier_F",
+      "observed": 0.09454795472323894,
+      "target": 0.09223,
+      "scale": 0.005,
+      "weight": 0.5,
+      "standardized": 0.4635909446477876,
+      "weighted_sq": 0.10745828197971403
+    },
+    {
+      "name": "log_loss_L",
+      "observed": 0.3349835570526263,
+      "target": 0.33572,
+      "scale": 0.02,
+      "weight": 0.5,
+      "standardized": -0.03682214736868694,
+      "weighted_sq": 0.0006779352684206494
+    },
+    {
+      "name": "log_loss_S",
+      "observed": 0.31963165856381176,
+      "target": 0.31761,
+      "scale": 0.02,
+      "weight": 0.5,
+      "standardized": 0.10108292819058784,
+      "weighted_sq": 0.005108879185791769
+    },
+    {
+      "name": "log_loss_B",
+      "observed": 0.3244456052808728,
+      "target": 0.32472,
+      "scale": 0.02,
+      "weight": 0.5,
+      "standardized": -0.013719735956360668,
+      "weighted_sq": 9.411557735612789e-05
+    },
+    {
+      "name": "log_loss_F",
+      "observed": 0.32561168307690536,
+      "target": 0.32097,
+      "scale": 0.02,
+      "weight": 0.5,
+      "standardized": 0.23208415384526893,
+      "weighted_sq": 0.02693152723303723
+    },
+    {
+      "name": "band_5-<30",
+      "observed": 0.11783481845990158,
+      "target": 0.1400437636761488,
+      "scale": 0.03246698480373054,
+      "weight": 0.5,
+      "standardized": -0.6840470511969238,
+      "weighted_sq": 0.23396018412560343
+    },
+    {
+      "name": "band_30-<45",
+      "observed": 0.26515981029134733,
+      "target": 0.24468085106382978,
+      "scale": 0.05120008479970118,
+      "weight": 0.5,
+      "standardized": 0.3999790099495514,
+      "weighted_sq": 0.07999160420011166
+    },
+    {
+      "name": "band_45-<60",
+      "observed": 0.2243982571009157,
+      "target": 0.20266666666666666,
+      "scale": 0.041516954145041536,
+      "weight": 0.5,
+      "standardized": 0.5234389391458887,
+      "weighted_sq": 0.13699416150708668
+    },
+    {
+      "name": "band_60-<75",
+      "observed": 0.167964866394408,
+      "target": 0.15367483296213807,
+      "scale": 0.03403900274072445,
+      "weight": 0.5,
+      "standardized": 0.41981351631001945,
+      "weighted_sq": 0.08812169423829148
+    },
+    {
+      "name": "band_75-<90",
+      "observed": 0.1045470559525772,
+      "target": 0.10261194029850747,
+      "scale": 0.03,
+      "weight": 0.5,
+      "standardized": 0.06450385513565768,
+      "weighted_sq": 0.0020803736636809556
+    },
+    {
+      "name": "band_90-<120",
+      "observed": 0.01796152547583314,
+      "target": 0.03197925669835782,
+      "scale": 0.03,
+      "weight": 0.5,
+      "standardized": -0.4672577074174894,
+      "weighted_sq": 0.10916488257052406
+    },
+    {
+      "name": "band_120-<250",
+      "observed": 0.08751331946667086,
+      "target": 0.07407407407407407,
+      "scale": 0.035638905505532455,
+      "weight": 0.5,
+      "standardized": 0.3770947845328901,
+      "weighted_sq": 0.0711002382609534
+    }
+  ],
+  "hard_acceptance": {
+    "pass": true,
+    "checks": {
+      "prevalence": true,
+      "aurocs": true,
+      "contrasts": true,
+      "objective": true,
+      "ordering": true
+    },
+    "auroc_errors": {
+      "L": 0.005563571381692167,
+      "S": 0.0040278888727582896,
+      "B": 0.0029820171787101613,
+      "F": 0.0038644204768043533
+    },
+    "contrast_errors": {
+      "S-L": 0.0015356825089338916,
+      "B-S": 0.0010458716940481335,
+      "F-B": 0.0008824032980942337
+    },
+    "ordering": {
+      "S>L": true,
+      "S>B": true,
+      "F>B": true
+    },
+    "rms": 0.3323088442559418
+  },
+  "selection_stage": "stage3_adjudication",
+  "search_history_file": "anchor_calibration_history_v1.1.0.csv",
+  "calibration_seed_master": "CKD-COMPARATOR-v1.1.0-CAL-20260822",
+  "final_scientific_seeds_used": false
+}

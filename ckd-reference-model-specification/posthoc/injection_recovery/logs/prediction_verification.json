@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "outcome_datasets_checked": 1200,
+  "model_prediction_vectors_checked": 8400,
+  "metrics_checked": 33600,
+  "prediction_hash_checks": 1200,
+  "all_patient_groups_within_single_fold": true,
+  "all_generating_probabilities_recomputed": true,
+  "maximum_difference_in_metric_recomputation": 2.0539125955565396e-15,
+  "patient_level_details_released": false
+}

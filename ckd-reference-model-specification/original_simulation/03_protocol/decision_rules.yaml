@@ -1,0 +1,44 @@
+version: 1.2.0
+status: FROZEN BY A-004
+metrics:
+  higher_is_better: [AUROC, AUPRC, net_benefit]
+  lower_is_better: [Brier, log_loss]
+  calibration_ideal: {intercept: 0, slope: 1}
+net_benefit_thresholds: [0.05, 0.10, 0.20]
+primary_absolute_contrasts: [A0-L, X0-A0, X1-X0, X2-X1, A1-A0, A2-A1]
+primary_interactions:
+  signal: (X2-X1)-(A2-A1)
+  proxy: (X1-X0)-(A1-A0)
+ordered_empirical_path: X2-L=(A0-L)+(X0-A0)+(X2-X0); descriptive and path-dependent
+study_gate:
+  metric: AUROC
+  candidate: X2
+  comparator_primary: A0
+  comparator_diagnostic: L
+  worthwhileness_threshold: 0.02
+  pass_requires:
+    - point_difference >= 0.020
+    - paired 95% patient-cluster bootstrap lower bound > 0
+  bootstrap_replicates: 2000
+  bootstrap_seed_namespace: study_decision.bootstrap
+  decision_scope_modules: [primary_mechanistic, empirical_anchor]
+decision_state_hierarchy:
+  source: execution_contract.yaml#study_decision_layer.decision_state_hierarchy
+  exclusive_states:
+    - candidate_below_A0
+    - metric_domains_disagree
+    - passes_against_L_and_A0
+    - passes_against_L_only
+    - passes_against_neither
+oracle_adequacy:
+  auroc: AUROC(O)-AUROC(A0) <= 0.002
+  log_loss_regret: '[LL(A0)-LL(O)]/[LL(L)-LL(O)] <= 0.05 when denominator > 0.0001'
+  brier_regret: '[BS(A0)-BS(O)]/[BS(L)-BS(O)] <= 0.05 when denominator > 0.0001'
+  absolute_proper_score_fallback: {log_loss: 0.001, brier: 0.0005}
+  failure_rule: >-
+    Retain A0 unchanged, label the scenario spline-inadequate, report O-L as known-truth
+    form recovery and the fraction recovered by A0. Do not retune after viewing final results.
+    Do not infer that the empirical 81% is a lower bound.
+model_failure_policy:
+  source: execution_contract.yaml#failure_and_replacement
+missing_values_in_figures: remain missing; never replace undefined ratios with zero; line plots must break at missing values

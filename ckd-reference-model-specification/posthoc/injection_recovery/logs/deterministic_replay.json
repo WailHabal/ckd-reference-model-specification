@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "replayed_outcomes": 3,
+  "additional_verification_model_fits": 105,
+  "included_in_scientific_denominators": false,
+  "checks": [
+    {
+      "task": "spline5_b0_r0000",
+      "predictions_and_all_intervals_identical": true
+    },
+    {
+      "task": "spline8_b0.4_r0000",
+      "predictions_and_all_intervals_identical": true
+    },
+    {
+      "task": "xgb_b0.8_r0000",
+      "predictions_and_all_intervals_identical": true
+    }
+  ]
+}

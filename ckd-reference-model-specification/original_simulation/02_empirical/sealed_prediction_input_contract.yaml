@@ -1,0 +1,46 @@
+purpose: Recompute paired B-S and, optionally, F-B metric intervals from sealed OOF
+  predictions without refitting models.
+package_version: 1.0.1
+protocol_version: '1.0'
+input_modes:
+  npz:
+    required_B_minus_S:
+    - pred_primary_oof_M0_spline.npz
+    - pred_primary_oof_M1_xgb_renal.npz
+    optional_F_minus_B: pred_primary_oof_M2_xgb_full.npz
+    required_arrays_each:
+    - pred
+    - y
+    - pid
+  tabular:
+    formats:
+    - csv
+    - parquet
+    required_columns:
+    - patient_id
+    - event
+    - pred_S
+    - pred_B
+    optional_column: pred_F
+required_rows: 3472
+required_unique_patients: 3461
+required_events: 386
+bootstrap_seed: 20260819
+bootstrap_replicates: 2000
+default_validation_profile:
+  name: sealed_oof
+  S_auroc: 0.7153491113133355
+  B_auroc: 0.7078083707467117
+  F_auroc: 0.7245113314685409
+  absolute_tolerance: 1.0e-10
+documented_alternate_export_profile:
+  name: terminal_aggregate
+  S_auroc: 0.7153474018295017
+  B_auroc: 0.7078078590613059
+  F_auroc: 0.7245033285758804
+  absolute_tolerance: 1.0e-10
+  note: Retained to document the sub-1e-5 difference between the terminal aggregate
+    object and direct sealed-OOF recomputation.
+failure_rule: If cohort identity, cross-file y/pid identity, or selected AUROC profile
+  validation fails, stop. Do not refit models, alter the seed, loosen the tolerance,
+  or substitute regenerated predictions.

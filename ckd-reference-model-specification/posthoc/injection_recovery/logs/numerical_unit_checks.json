@@ -1,0 +1,6 @@
+{
+  "comparisons": 1350,
+  "max_error_vs_sklearn": 4.440892098500626e-16,
+  "ties_and_clusters_checked": true,
+  "status": "PASS"
+}

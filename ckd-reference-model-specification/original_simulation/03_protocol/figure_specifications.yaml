@@ -1,0 +1,74 @@
+version: 1.2.0
+global:
+  font: Arial or metrically compatible sans-serif
+  minimum_text_pt: 8
+  dpi_raster: 600
+  formats:
+  - png
+  - jpg
+  - pdf
+  semantic_colors:
+    additive: blue
+    xgboost: orange
+    full_signal: purple
+    diagnostic_or_missing: grey/red
+  no_green: true
+  undefined_values: display as NA or gaps, never zero
+figures:
+- id: S1
+  title: Data-generating structure and information channels
+  panels:
+  - baseline nonlinearity
+  - proxy/noise channels
+  - independent signal channel
+  legend_requirement: Define every symbol and primary rho values.
+- id: S2
+  title: Crossed learner-by-information-set design
+  panels:
+  - 2x3 factorial
+  - L diagnostic
+  - O oracle
+  legend_requirement: State that contrasts are descriptive and interactions are differences in differences.
+- id: S3
+  title: Empirical anchor calibration
+  panels:
+  - target and simulated AUROCs
+  - target and simulated contrasts
+  - risk by eGFR band
+  legend_requirement: Show frozen acceptance tolerances and confirmation-replicate uncertainty.
+- id: S4
+  title: Absolute performance contrasts across the primary gamma-by-beta surface
+  panels:
+  - A0-L
+  - X0-A0
+  - X2-X1
+  - signal interaction
+  legend_requirement: Absolute differences primary; ratios secondary only.
+- id: S5
+  title: Frozen study-decision probabilities
+  panels:
+  - passes both
+  - passes L only
+  - passes neither
+  - candidate below A0
+  legend_requirement: Report MCSE and number of valid replicates.
+  scope: primary mechanistic surface plus empirical anchor only, as frozen in A-004
+- id: S6
+  title: Correlated-proxy sensitivity
+  panels:
+  - rho_P response for proxy and signal contrasts
+  legend_requirement: Primary rho_P=0 visually distinguished from sensitivity.
+- id: S7
+  title: Oracle adequacy and spline-recovery fraction
+  panels:
+  - O-A0 AUROC
+  - proper-score regret
+  legend_requirement: Mark prespecified adequacy boundaries; do not retune failed cells.
+- id: S8
+  title: Monte Carlo precision and failures
+  panels:
+  - successful replicates used
+  - achieved MCSE
+  - invalid-attempt rate
+  - maximum-run imprecision and invalid-cell flags
+  legend_requirement: Show adaptive stopping and all flagged cells.

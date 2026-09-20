@@ -1,0 +1,55 @@
+protocol_name: 'Comparator specification simulation: final-execution-complete frozen protocol'
+version: 1.2.0
+status: PRE-EXECUTION FROZEN AFTER A-004; FINAL SCIENTIFIC SEEDS FROZEN AND UNUSED
+date: '2026-08-24'
+aim: >-
+  Quantify the joint effects of shared-baseline functional form, learner baseline estimation,
+  redundant panel proxies and independent panel signal on apparent incremental value and frozen study decisions.
+amendments:
+  - A-001 empirical evidence closure
+  - A-002 implementation and anchor calibration clarification
+  - A-003 human protocol rendering only
+  - A-004 final-execution scientific and software completion
+modules:
+  - primary_mechanistic_performance_surface
+  - proxy_sensitivity
+  - signal_contamination_sensitivity
+  - one_factor_sensitivities
+  - empirical_anchor
+  - study_decision_simulation
+data_generating_equations:
+  baseline_shape: Defined per scenario in execution_contract.yaml and scenario_registry_v1.2.0.csv
+  proxy: P_j=rho_P*z+sqrt(1-rho_P^2)*epsilon_j
+  noise: N_j=epsilon_j
+  signal: S=rho_ZS*z+rho_W*w+sqrt(1-rho_ZS^2-rho_W^2)*epsilon_S
+  outcome: logit P(Y=1)=alpha+lambda*z+gamma*G(z)+theta_age*a+theta_sex*s+beta*w
+monte_carlo:
+  minimum_replicates: 100
+  batch_size: 50
+  maximum_replicates: 1000
+  source: execution_contract.yaml#adaptive_monte_carlo
+evaluation:
+  performance_surface: Independent training sample and n=20000 evaluation sample unless the explicit scenario registry states otherwise.
+  study_decision: Five-fold StratifiedGroupKFold with patient grouping, common folds and paired 2000-draw patient-cluster bootstrap in decision-scope scenarios.
+metric_set:
+  - AUROC
+  - AUPRC
+  - Brier score
+  - log loss
+  - calibration intercept
+  - calibration slope
+  - net benefit at thresholds 0.05, 0.10 and 0.20
+files_governing_execution:
+  - simulation_protocol.yaml
+  - model_definitions.yaml
+  - scenario_grid.yaml
+  - scenario_registry_v1.2.0.csv
+  - anchor_calibration.yaml
+  - decision_rules.yaml
+  - figure_specifications.yaml
+  - execution_contract.yaml
+  - seed_registry.json
+execution_entry_point: ../04_implementation/run_final_simulation.py
+change_control: >-
+  Any change to a governing file or executable scientific source requires a version increment,
+  new hashes and a new final seed branch. v1.1.0 remains archived and is not overwritten.

@@ -1,0 +1,19 @@
+{
+  "accepted_anchor_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+  "all_final_execution_source_files_committed": true,
+  "file_count": 72,
+  "final_scientific_seeds_used": false,
+  "final_seed_branch_materialised": false,
+  "manifest_check": "PASS",
+  "manifest_file": "07_validation/PRE_FINAL_SEED_PROTOCOL_AND_CODE_MANIFEST_v1.2.0.sha256",
+  "manifest_sha256": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+  "object_name": "Pre-final-seed protocol and code commitment",
+  "scientific_protocol_files_committed": true,
+  "status": "COMMITTED BEFORE V1.2.0 FINAL-SEED MATERIALISATION",
+  "supersedes_pre_use_commitments": [
+    "00_archive_pre_use_v1_2_0_seed_commit_1",
+    "00_archive_pre_use_v1_2_0_seed_commit_2"
+  ],
+  "supersession_reason": "Both archived branches were provisional and unused. This definitive commitment incorporates the final A-004 human protocol objects, the complete output-contract test, a corrected anchor implementation description, and corrected readiness-report hash-field extraction. No final scientific output was opened.",
+  "version": "1.2.0"
+}

@@ -1,0 +1,48 @@
+﻿Original SI table,Destination workbook and worksheet,Source data rows,Word blocks,Proposed SI treatment
+S1,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S01_Cohort,12,1,Retain a compact version in SI; use workbook for lookup and reuse.
+S2,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S02_eGFR_bands,8,2,Retain a compact version in SI; use workbook for lookup and reuse.
+S3,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S03_Empirical_models,6,3,Retain a compact version in SI; use workbook for lookup and reuse.
+S4,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S04_Empirical_contrasts,8,4,Retain a compact version in SI; use workbook for lookup and reuse.
+S5,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S05_Analysis_stages,5,5,Retain essential analytical chronology; move full stage inventory to workbook.
+S6,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S06_Constants,18,6,Retain only specifications needed alongside the main Methods; full constants and calibration inventory are here.
+S7,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S07_Model_arms,8,7,Retain only specifications needed alongside the main Methods; full constants and calibration inventory are here.
+S8,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S08_Learner_settings,8,8,Retain only specifications needed alongside the main Methods; full constants and calibration inventory are here.
+S9,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S09_One_factor,22,9,Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S10,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S10_Anchor_quantiles,25,10,Retain only specifications needed alongside the main Methods; full constants and calibration inventory are here.
+S11,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S11_Anchor_parameters,12,11,Retain only specifications needed alongside the main Methods; full constants and calibration inventory are here.
+S12,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S12_Calibration_targets,23,12,Retain only specifications needed alongside the main Methods; full constants and calibration inventory are here.
+S13,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S13_Scenario_registry,100,"13, 14, 15, 16, 17",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S14,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S14_AUROC,100,"18, 19, 20",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S15,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S15_Average_precision,100,"21, 22, 23",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S16,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S16_Brier,100,"24, 25, 26",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S17,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S17_Log_loss,100,"27, 28, 29",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S18,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S18_AUROC_contrasts,100,"30, 31, 32",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S19,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S19_Performance_domains,100,"33, 34, 35",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S20,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S20_Calibration,100,"36, 37, 38",Replace full printed scenario matrix with a short cross-reference; keep a primary-result summary if needed.
+S21,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S21_Joint_gates,26,39,Retain primary/anchor summary and the joint-versus-exclusive explanation; full cross-tabulations are here.
+S22,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S22_Exclusive_states,26,40,Retain primary/anchor summary and the joint-versus-exclusive explanation; full cross-tabulations are here.
+S23,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S23_Domain_classes,26,41,Retain primary/anchor summary and the joint-versus-exclusive explanation; full cross-tabulations are here.
+S24,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S24_Anchor_comparison,16,42,Retain primary/anchor summary and the joint-versus-exclusive explanation; full cross-tabulations are here.
+S24a,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S24a_Anchor_net_benefit,8,43,Retain primary/anchor summary and the joint-versus-exclusive explanation; full cross-tabulations are here.
+S25,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S25_Adequacy,100,"44, 45, 46, 47","Retain primary/anchor adequacy and precision summaries, including failures; move full scenario diagnostics here."
+S26,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S26_Regret_diagnostics,100,"48, 49, 50","Retain primary/anchor adequacy and precision summaries, including failures; move full scenario diagnostics here."
+S27,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S27_MC_precision,100,"51, 52, 53, 54","Retain primary/anchor adequacy and precision summaries, including failures; move full scenario diagnostics here."
+S28,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S28_Execution_totals,6,55,Retain one completion/precision paragraph; move full identity and execution inventory here.
+S29,CKD_Supplementary_Data_1_Empirical_and_Simulation.xlsx :: S29_Source_identities,5,56,Retain one completion/precision paragraph; move full identity and execution inventory here.
+S30(a),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S30a_Cohort_flow,6,57,Retain the cohort/panel distinction and a brief flow summary; move the full R45 manifest here.
+S30(a)_checks,CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S30a_Cohort_checks,9,58,Retain the cohort/panel distinction and a brief flow summary; move the full R45 manifest here.
+S30(b),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S30b_R45_manifest,45,"59, 60",Retain the cohort/panel distinction and a brief flow summary; move the full R45 manifest here.
+S31(a),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S31a_IR_arm_performance,63,"61, 62, 63",Replace full seven-arm and contrast matrices with the workbook reference.
+S31(b),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S31b_IR_contrasts,90,"64, 65, 66",Replace full seven-arm and contrast matrices with the workbook reference.
+S32(a),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S32a_IR_gate_rates,90,"67, 68, 69",Retain a compact null-and-positive-control summary; move all-comparison gate matrices here.
+S32(b),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S32b_IR_joint_gates,18,70,Retain a compact null-and-positive-control summary; move all-comparison gate matrices here.
+S33(a),CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S33a_Perturbed_models,96,"71, 72, 73, 74",Retain the central paired estimate and uncertainty; move all noise-level performance matrices here.
+S33(b),CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S33b_Paired_attenuation,72,"75, 76, 77, 78",Retain the central paired estimate and uncertainty; move all noise-level performance matrices here.
+S34(a),CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S34a_Event_frequencies,16,79,Retain the diagnostic-event caveat and a selected illustration; move all band/noise matrices here.
+S34(b),CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S34b_Covariance,8,80,Retain the diagnostic-event caveat and a selected illustration; move all band/noise matrices here.
+S34(c),CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S34c_All_band_rates,112,"81, 82, 83, 84, 85, 86, 87, 88",Retain the diagnostic-event caveat and a selected illustration; move all band/noise matrices here.
+S35(a),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S35a_Executed_settings; CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S35a_Executed_settings,16,89,Retain key methodological/precision qualifications; move detailed records and source identities here.
+S35(b),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S35b_IR_generators,9,90,Retain key methodological/precision qualifications; move detailed records and source identities here.
+S35(c),CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S35c_Noise_precision,20,91,Retain key methodological/precision qualifications; move detailed records and source identities here.
+S35(d),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S35d_Recorded_checks; CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S35d_Recorded_checks,16,92,Retain key methodological/precision qualifications; move detailed records and source identities here.
+S35(e),CKD_Supplementary_Data_2_Injection_Recovery.xlsx :: S35e_Source_identities; CKD_Supplementary_Data_3_Noise_Perturbation.xlsx :: S35e_Source_identities,9,93,Retain key methodological/precision qualifications; move detailed records and source identities here.

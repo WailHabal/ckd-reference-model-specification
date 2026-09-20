@@ -1,0 +1,7 @@
+contrast,description,estimate,ci_lower,ci_upper,interval_status
+S-L,Comparator functional-form contrast,0.0391,0.02,0.058,authoritative paired patient bootstrap
+B-S,Baseline learner contrast,-0.0075395427681958,-0.025867069058943693,0.009572242962387723,supplied paired patient bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+B-S_reconstructed_historical,Superseded protocol-concordant reconstruction of baseline learner contrast,-0.0086497100393218,-0.027721484406837762,0.010906694149111088,historical supporting only; superseded by sealed OOF interval in v1.0.1
+F-B,Within-XGBoost panel-addition contrast,0.0166954695145745,-0.006864025518445479,0.039277015622737034,supplied paired patient bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+F-S,Net full-XGBoost-versus-spline contrast = (B-S)+(F-B),0.0091559267463787,-0.0147054,0.0325555,authoritative paired patient bootstrap
+F-L,Full candidate versus weak linear comparator,0.0483,0.0237,0.0716,authoritative paired patient bootstrap

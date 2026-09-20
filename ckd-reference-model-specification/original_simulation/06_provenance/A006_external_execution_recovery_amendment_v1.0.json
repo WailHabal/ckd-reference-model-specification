@@ -1,0 +1,45 @@
+{
+  "object_name": "External execution recovery and operator handoff amendment A-006",
+  "amendment": "A-006",
+  "status": "CLOSED BEFORE WAIL EXECUTION",
+  "created_at_utc": "2026-08-24T00:00:00+00:00",
+  "scientific_protocol": "v1.2.0 unchanged",
+  "governing_source_package": {
+    "directory": "05_simulation_package/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+    "source_zip_sha256": "9af1992aa14608868f12c9198fb0685d484878c7236a8dcc5a1a38dd0949a70f",
+    "accepted_anchor_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+    "final_seed_registry_sha256": "444a5f94aeb1190089c13c9c794fac8031d5071cf60b0fac18daa361898fb799",
+    "final_seed_index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+    "seed_status": "FROZEN; UNUSED"
+  },
+  "aborted_attempt": {
+    "implementation_release": "v1.2.1 / A-005",
+    "classification": "infrastructure-aborted; non-reportable",
+    "receipt_status": "FINAL_SEED_BRANCH_OPENED",
+    "execution_identity": "c93bdd3f036c2ab8cc4d6c5159f3defdfaa259a7fb456e79056cbc6edc70682e",
+    "opened_at_utc": "2026-08-24T10:20:45+00:00",
+    "seed_registry_sha256": "213e182751494c0a85ef4804b24111fd96f7d828d7f3c6c6a83d44838d124641",
+    "seed_index_sha256": "b326e465d7773316f7e2c29bac8b7de44253896ee7f11932c2555a5975a43814",
+    "last_logged_terminal_scenarios": 7,
+    "last_logged_scenarios_touched": 12,
+    "complete_replicate_checkpoint_payload_preserved": false,
+    "final_results_generated": false,
+    "final_validation_generated": false
+  },
+  "decision": "Do not resume or reconstruct numerical results from the aborted v1.2.1 attempt. Execute the separately committed, frozen-unused v1.2.0 final branch once from replicate 1 on Wail's persistent computer.",
+  "operator_role": "Execution operator only; no scientific or implementation choices are delegated.",
+  "prohibited_changes": [
+    "No equation, scenario, arm, parameter, threshold, stopping rule, seed, failure policy, model hyperparameter or result schema may be changed.",
+    "Do not delete or edit 08_results after the final receipt is opened.",
+    "Do not start a second run; use identity-validated resume after interruption.",
+    "Do not inspect, filter or edit scientific result tables before returning the completed package."
+  ],
+  "completion_gate": [
+    "100/100 prespecified scenarios terminal and complete",
+    "FINAL_SEED_USE_RECEIPT status EXECUTION_COMPLETE",
+    "final_execution_validation_v1.2.0.json status PASS",
+    "all seven standardized final-output files present",
+    "WAIL_POSTRUN_VALIDATION.json status PASS",
+    "return ZIP and checksum generated"
+  ]
+}

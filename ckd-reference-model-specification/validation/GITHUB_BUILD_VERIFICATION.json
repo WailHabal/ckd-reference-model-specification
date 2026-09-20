@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "project_original_package_validator": "PASS: required original simulation objects are present.",
+  "github_repository_validator": "PASS: GitHub repository structure and core execution metadata validated.",
+  "recorded_identity_checks": {
+    "original_simulation/05_anchor/empirical_anchor_parameters_v1.1.0.json": {
+      "expected": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+      "actual": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+      "pass": true
+    },
+    "original_simulation/07_validation/PRE_FINAL_SEED_PROTOCOL_AND_CODE_MANIFEST_v1.2.0.sha256": {
+      "expected": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+      "actual": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+      "pass": true
+    },
+    "original_simulation/08_results/all_prespecified_scenario_results_v1.2.0.csv": {
+      "expected": "823918f63492ea27f125cd8d5bcf68552980530798f1552006c7e421ca9d5d68",
+      "actual": "823918f63492ea27f125cd8d5bcf68552980530798f1552006c7e421ca9d5d68",
+      "pass": true
+    },
+    "original_simulation/08_results/final_execution_validation_v1.2.0.json": {
+      "expected": "abb01d020fb2fbce72615b6721d4d932e18379962c0267347e92d1a596a24c1f",
+      "actual": "abb01d020fb2fbce72615b6721d4d932e18379962c0267347e92d1a596a24c1f",
+      "pass": true
+    }
+  },
+  "exact_project_copy_checks": {
+    "02_posthoc_injection_recovery/": {
+      "files": 33,
+      "missing": [],
+      "hash_mismatches": [],
+      "pass": true
+    },
+    "03_posthoc_noise_perturbation/": {
+      "files": 30,
+      "missing": [],
+      "hash_mismatches": [],
+      "pass": true
+    },
+    "04_ml_reference/": {
+      "files": 5,
+      "missing": [],
+      "hash_mismatches": [],
+      "pass": true
+    },
+    "05_figure_reproduction/figure4/": {
+      "files": 13,
+      "missing": [],
+      "hash_mismatches": [],
+      "pass": true
+    },
+    "05_figure_reproduction/figure6/": {
+      "files": 3,
+      "missing": [],
+      "hash_mismatches": [],
+      "pass": true
+    }
+  },
+  "note": "The project's bundle-level MANIFEST.sha256 and FILE_INVENTORY.csv validate the exact Zenodo ZIP layout and are intentionally kept with that archive rather than repurposed as GitHub-tree manifests."
+}

@@ -1,0 +1,188 @@
+{
+  "figure": "Figure 4",
+  "version": "v3",
+  "source_sha256": "823918f63492ea27f125cd8d5bcf68552980530798f1552006c7e421ca9d5d68",
+  "source_filename": "CKD_Wail_All_Prespecified_Scenario_Results.csv",
+  "font": "Arimo",
+  "dimensions_inches": [
+    7.2,
+    6.6
+  ],
+  "dimensions_pixels": [
+    4320,
+    3960
+  ],
+  "nominal_dpi": 600,
+  "panel_count": 4,
+  "panel_labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "panel_titles": false,
+  "panels_A_B_connecting_lines": false,
+  "aggregation": "Equally weighted arithmetic mean of scenario means; not replicate-weighted",
+  "n_scenarios_by_module": {
+    "proxy_sensitivity": 36,
+    "signal_contamination": 16,
+    "one_factor": 22
+  },
+  "n_displayed_scenario_contrasts": 186,
+  "n_summary_symbols": 41,
+  "line_intervals_drawn": false,
+  "one_factor_range_encoding": "Pale filled min-to-max strips with individual scenario means",
+  "shared_C_D_factor_order": [
+    "baseline shape",
+    "prevalence",
+    "missingness",
+    "panel size",
+    "sample size",
+    "signal reliability",
+    "spline knots"
+  ],
+  "interaction_max_abs_algebraic_residual": 1.0234868508263162e-16,
+  "styles": {
+    "A1-A0": {
+      "colour": "#C77984",
+      "marker": "s"
+    },
+    "A2-A1": {
+      "colour": "#C77984",
+      "marker": "s"
+    },
+    "A0-L": {
+      "colour": "#C77984",
+      "marker": "s"
+    },
+    "X1-X0": {
+      "colour": "#9E1F3F",
+      "marker": "o"
+    },
+    "X2-X1": {
+      "colour": "#9E1F3F",
+      "marker": "o"
+    },
+    "signal_interaction": {
+      "colour": "#6E1028",
+      "marker": "^"
+    }
+  },
+  "svg_contains_raster_image": false,
+  "eps_page_contains_bitmap_call": false,
+  "layout_checks": {
+    "A": {
+      "legend_outside_plot": true,
+      "visible_text_within_canvas": true,
+      "axis_bbox_pixels": [
+        111.6,
+        82.8,
+        507.5999999999999,
+        385.19999999999993
+      ],
+      "legend_bbox_pixels": [
+        270.17085723876954,
+        504.5199999999999,
+        237.25828552246088,
+        40.00000000000006
+      ]
+    },
+    "B": {
+      "legend_outside_plot": true,
+      "visible_text_within_canvas": true,
+      "axis_bbox_pixels": [
+        102.6,
+        82.8,
+        523.8,
+        385.19999999999993
+      ],
+      "legend_bbox_pixels": [
+        235.6069000244141,
+        504.5199999999999,
+        306.38619995117176,
+        40.00000000000006
+      ]
+    },
+    "C": {
+      "legend_outside_plot": true,
+      "visible_text_within_canvas": true,
+      "axis_bbox_pixels": [
+        205.2,
+        84.6,
+        413.99999999999994,
+        460.80000000000007
+      ],
+      "legend_bbox_pixels": [
+        331.8244911193848,
+        572.1999999999999,
+        113.95101776123045,
+        40.0
+      ]
+    },
+    "D": {
+      "legend_outside_plot": true,
+      "visible_text_within_canvas": true,
+      "axis_bbox_pixels": [
+        102.6,
+        84.6,
+        523.8,
+        460.80000000000007
+      ],
+      "legend_bbox_pixels": [
+        276.22647552490236,
+        572.1999999999999,
+        225.14704895019526,
+        40.0
+      ]
+    }
+  },
+  "model_refits": 0,
+  "simulation_reruns": 0,
+  "files": {
+    "CKD_Figure_4_v3.svg": "faf4308b1ce9f1e3c636072425bc41eea837c432145ec19d4c70cd72319d82ae",
+    "CKD_Figure_4_v3_vector.pdf": "2281bc06d74af8275c152a900dda1354f7331e14e6faa6f250231d6e010210b5",
+    "CKD_Figure_4_v3.eps": "a9b859b28f8e7a38b19518f6939e0dff8f9ed00d7de8b2ca85984363c6525248",
+    "CKD_Figure_4_600dpi_v3.png": "9132872934fbad4d5ae513ca82167e43488c44589730ff789b3510b544bdd08c",
+    "CKD_Figure_4_600dpi_v3.jpg": "41f6464948496406209b8622b11b9ccbfb2a894707330a2c1409f773eb63df06"
+  },
+  "status": "PASS",
+  "source_csv_matches_returned_execution_archive_byte_for_byte": true,
+  "returned_archive_name": "CKD_Wail.zip",
+  "returned_csv_entry": "05_simulation_package/CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0/08_results/all_prespecified_scenario_results_v1.2.0.csv",
+  "source_documents": [
+    {
+      "filename": "CKD_Figure_4_Legend_and_Results_v1(1).docx",
+      "sha256": "e7db602567ac98815f7e1c82e88207c1aab552bb6a588229607987d4140e7a3c"
+    },
+    {
+      "filename": "CKD_Figure_4_Results_Text_v1(1).docx",
+      "sha256": "db6731d4d11c5720a2a7fe9838c73261953932849202adb193c670983f5e74d0"
+    },
+    {
+      "filename": "CKD_Figure_4_Title_and_Legend_v1(1).docx",
+      "sha256": "c26d373b53cc0aaf9eeff3205c2debc5d1ce969a271a15a6e29b018a3e6fa52f"
+    }
+  ],
+  "source_structure_retained": [
+    "figure title",
+    "figure legend",
+    "question",
+    "context",
+    "panel-specific observations",
+    "interpretation",
+    "conclusion"
+  ],
+  "word_pages": {
+    "title_and_legend": 1,
+    "results_text": 1,
+    "combined": 2
+  },
+  "word_legend_words": 226,
+  "word_results_words": 447,
+  "word_visual_qa": "All 4 rendered document pages inspected; no clipping or legend/data overlap.",
+  "eps_ghostscript_render": "PASS",
+  "vector_master_raster_image_count": 0,
+  "vector_master_drawing_object_count": 673,
+  "source_sensitivity_successful_replicates": 7600,
+  "post_export_checks": "PASS: all group summaries, interaction identities, DOCX image identities, page counts and contrast labels checked."
+}

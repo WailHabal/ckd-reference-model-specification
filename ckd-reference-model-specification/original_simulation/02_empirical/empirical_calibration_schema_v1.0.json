@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quanzhou empirical calibration target object",
+  "type": "object",
+  "required": [
+    "object_name",
+    "version",
+    "provenance",
+    "cohort",
+    "performance_targets",
+    "primary_calibration_targets"
+  ],
+  "properties": {
+    "object_name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "freeze_status": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "cohort": {
+      "type": "object"
+    },
+    "performance_targets": {
+      "type": "array"
+    },
+    "primary_calibration_targets": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "accepted_anchor_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+  "bootstrap_master": "CKD-COMPARATOR-v1.2.0-BOOT-cd2926c151e17cda76b60a98b3be574c696e09b66980a17105403637e5f494d8",
+  "derivation": "first 8 bytes of SHA-256(master|namespace|scenario_id|replicate_id|component_id|replacement_index), big endian",
+  "final_master": "CKD-COMPARATOR-v1.2.0-FINAL-bf88a1606c86ab74a6e56be2af34d0f0d748a25f2432f9281bef6e0be8d3f3e4",
+  "final_scientific_seeds_used": false,
+  "library_seed_mapping": "seed32 = seed64 mod (2^32-1); zero maps to one",
+  "materialised_rows": 100000,
+  "maximum_replicates_per_scenario": 1000,
+  "modules": {
+    "empirical_anchor": 1,
+    "one_factor": 22,
+    "primary_mechanistic": 25,
+    "proxy_sensitivity": 36,
+    "signal_contamination": 16
+  },
+  "object_name": "Final scientific seed registry",
+  "pilot_tests_read_final_seed_index": false,
+  "pre_final_seed_protocol_and_code_manifest_sha256": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+  "scenario_count": 100,
+  "scenario_registry_sha256": "7bcabe6921660c92da1eb06fd0883600e99014afb676a0c98943a80be74db6da",
+  "seed_index_file": "final_seed_index_v1.2.0.csv.gz",
+  "seed_index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+  "status": "FROZEN; UNUSED",
+  "version": "1.2.0"
+}

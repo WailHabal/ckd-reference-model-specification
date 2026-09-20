@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "portable_preparation_numeric_arrays_equal": true,
+  "baseline_generators_and_calibrated_intercepts_identical": true,
+  "additional_nuisance_fits_for_validation": 3,
+  "included_in_scientific_denominators": false
+}

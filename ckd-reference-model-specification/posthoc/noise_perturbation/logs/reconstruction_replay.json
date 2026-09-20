@@ -1,0 +1,6 @@
+{
+  "portable_reconstruction_pass": true,
+  "row_count": 3472,
+  "raw_archive_reloaded": true,
+  "disclosure": "Reproduces reconstructed cohort identity; unavailable sealed row-level file was not compared."
+}

@@ -1,0 +1,31 @@
+{
+  "object_name": "Performance-ladder extract from attached calibration object",
+  "status": "SOURCE EVIDENCE EXTRACT; NOT A GOVERNING CALIBRATION OBJECT",
+  "source_file": "evidence/calibration_object.json from comparator_simulation_frozen_v1.zip",
+  "source_file_sha256": "9a6d79218ab1cddf672e8e56af019c549d392a8c086af18a6d61a779cbc9ef0e",
+  "accepted_scope": "Only the sealed model performance ladder used to validate the Stage B interval source.",
+  "not_accepted_scope": "The same-day surrogate-panel summaries and interpretation of median panel correlation as empirical rho_P.",
+  "performance_ladder": {
+    "L_linear": {
+      "auroc": 0.6762,
+      "note": "post hoc linear comparator, same cohort and folds"
+    },
+    "S_spline": {
+      "auroc": 0.7153491113133355,
+      "brier": 0.09189186501334244,
+      "log_loss": 0.3176109896383341,
+      "calibration_slope": 0.9676099425038298
+    },
+    "B_xgb_baseline": {
+      "auroc": 0.7078083707467117,
+      "brier": 0.09363980530284861,
+      "log_loss": 0.3247166248072831
+    },
+    "F_xgb_full": {
+      "auroc": 0.7245113314685409,
+      "brier": 0.09223403396515757,
+      "log_loss": 0.3209735258926698,
+      "calibration_slope": 0.682086230300871
+    }
+  }
+}

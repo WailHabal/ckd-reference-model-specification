@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "raw_archive_reread_with_packaged_scripts": true,
+  "all_3472_episode_records_equal_in_reconstruction_replay": true,
+  "all_baseline_values_labels_groups_equal": true,
+  "all_R45_values_and_missingness_equal": true,
+  "manifest_identical": true,
+  "disclosure": "This independently reproduces the new reconstruction, not an unavailable sealed row-level identity file."
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article and Zenodo release."
+title: "How reference model specification shapes apparent incremental predictive value"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Habal
+    given-names: Wail
+# TODO: replace this template with the complete final manuscript author list before public release.
+# TODO: add repository DOI and publication DOI when available.

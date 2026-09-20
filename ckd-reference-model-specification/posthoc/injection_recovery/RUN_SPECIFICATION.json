@@ -1,0 +1,98 @@
+{
+  "study_kind": "POST_HOC_SEMI_SYNTHETIC_FIXED_DESIGN_RECONSTRUCTED_PANEL_EXTENSION",
+  "declared_utc": "2026-09-18T16:43:44.083637+00:00",
+  "master_seed": 2026091801,
+  "original_frozen_analysis_unchanged": true,
+  "exact_terminal_panel_verified": false,
+  "panel_label": "R45: 45 non-eGFR/non-cystatin-C analytes ranked by valid availability within preceding 24 hours, ties lexical, outcomes unused",
+  "panel_quartiles": [
+    23.0,
+    33.0,
+    42.0
+  ],
+  "baseline_variables": [
+    "index eGFR",
+    "age",
+    "recorded female sex"
+  ],
+  "generators": [
+    "spline5",
+    "spline8",
+    "xgb"
+  ],
+  "generator_fit": "Full-cohort real primary outcome, baseline inputs only; fitted functions held fixed during outcome simulation",
+  "beta_levels": [
+    0.0,
+    0.4,
+    0.8
+  ],
+  "replicates": {
+    "0.0": 200,
+    "0.4": 100,
+    "0.8": 100
+  },
+  "replicate_policy": "Fixed counts before outcome generation. No outcome-based extension. Failed attempts halt and are logged.",
+  "bootstrap_draws": 2000,
+  "gate": "observed AUROC contrast >=0.020 and 2.5% percentile paired lower limit >0",
+  "arms": [
+    "L",
+    "S",
+    "B",
+    "R45",
+    "S_W",
+    "B_W",
+    "R45_W"
+  ],
+  "comparisons": [
+    [
+      "S",
+      "L"
+    ],
+    [
+      "B",
+      "S"
+    ],
+    [
+      "R45",
+      "B"
+    ],
+    [
+      "R45",
+      "L"
+    ],
+    [
+      "R45",
+      "S"
+    ],
+    [
+      "R45_W",
+      "L"
+    ],
+    [
+      "R45_W",
+      "S"
+    ],
+    [
+      "R45_W",
+      "R45"
+    ],
+    [
+      "B_W",
+      "B"
+    ],
+    [
+      "S_W",
+      "S"
+    ]
+  ],
+  "injected_marker": "Independent N(0,1) variable drawn anew per episode and replicate; fully observed; additional to R45",
+  "synthetic_outcomes": "Independent Bernoulli given baseline fitted probabilities and injected marker; patient grouping retained but no within-patient outcome dependence introduced",
+  "target_expected_prevalence": 0.11117511520737328,
+  "cross_validation": "5-fold shuffled StratifiedGroupKFold; common splits across arms per generated outcome",
+  "uncertainty": "Paired exact patient cluster bootstrap of fixed OOF predictions, common multiplicities, no refitting within bootstrap",
+  "model_settings": "As documented in run_experiment.py; novel preprocessing frozen for this extension, not verified terminal implementation",
+  "input_zip_sha256": "4ded46aeb73aaf3fba9b912b142e44c3f7a765685e734d2af75d664a2778cfa1",
+  "design_sha256": "8860fbbd95f48fc0304a158b93d8286ca89378f010d887d890c57dda97221d4c",
+  "manifest_sha256": "1602aed3b3729ac520dfc0345173b904a368b317ce5f21cd89ff1555e6c5c554",
+  "source_code_sha256": "6bc490bacaf15abbe4600871db24e1f61b2dabe95aa7af6174d499203fe550c7"
+}

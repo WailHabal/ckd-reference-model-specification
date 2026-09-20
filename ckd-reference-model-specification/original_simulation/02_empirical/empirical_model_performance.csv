@@ -1,0 +1,7 @@
+model,label,auroc,auprc,brier,log_loss,calibration_intercept,calibration_slope
+L,Linear eGFR + age + sex logistic,0.6762,0.1761,0.09631,0.33572,-0.07,0.966
+S,Spline eGFR + age + sex logistic,0.7153474018295017,0.2525,0.09189,0.31761,-0.062,0.968
+B,Baseline-only renal XGBoost,0.7078078590613059,0.2342,0.09364,0.32472,-0.473,0.735
+F,Full-panel XGBoost,0.7245033285758804,0.2763,0.09223,0.32097,-0.499,0.682
+X_no_creatinine,XGBoost excluding creatinine channels,0.7174,0.269,0.09279,0.3237,-0.531,0.67
+P,Penalised full-panel logistic,0.7149,0.2972,0.08996,0.31766,-0.273,0.856

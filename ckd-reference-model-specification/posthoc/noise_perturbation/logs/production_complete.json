@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETE",
+  "tasks": 210,
+  "model_fits": 1696080,
+  "max_covariance_identity_error": 2.0816681711721685e-17,
+  "max_final_mean_gradient": 9.999186156623231e-11,
+  "utc": "2026-09-18T19:18:40.919102+00:00"
+}

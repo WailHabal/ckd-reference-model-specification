@@ -1,0 +1,7 @@
+contrast,description,metric,point_estimate,ci_lower,ci_upper,orientation,interval_status
+B-S,Baseline learner contrast,AUROC,-0.007540740566623794,-0.02586706905894369,0.009572242962387723,positive favours renal XGBoost,supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+B-S,Baseline learner contrast,Brier,0.001747940289506172,-0.0001731315691201093,0.003850505942113444,positive favours spline,supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+B-S,Baseline learner contrast,log loss,0.007105635168948965,0.0002166461995761163,0.0144547840992579,positive favours spline,supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+F-B,Within-XGBoost panel-addition contrast,AUROC,0.0167029607218292,-0.006864025518445479,0.03927701562273703,positive favours full XGBoost,supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+F-B,Within-XGBoost panel-addition contrast,Brier,-0.001405771337691042,-0.004318181308973009,0.001453414892086888,negative favours full XGBoost,supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws
+F-B,Within-XGBoost panel-addition contrast,log loss,-0.003743098914613274,-0.01380350216827993,0.006259131896049471,negative favours full XGBoost,supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws

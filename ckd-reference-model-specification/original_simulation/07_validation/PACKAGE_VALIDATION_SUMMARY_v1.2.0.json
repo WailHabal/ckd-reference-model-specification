@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "active_seed_registry": {
+      "index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+      "pass": true,
+      "registry_sha256": "444a5f94aeb1190089c13c9c794fac8031d5071cf60b0fac18daa361898fb799",
+      "status": "FROZEN; UNUSED"
+    },
+    "anchor": {
+      "pass": true,
+      "recalibrated_under_A004": false,
+      "sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97"
+    },
+    "archived_unused_branches": {
+      "count": 3,
+      "pass": true
+    },
+    "cache_cleanliness": {
+      "pass": true,
+      "paths": []
+    },
+    "docx_visual_QA": {
+      "document_count": 3,
+      "pass": true,
+      "status": "PASS",
+      "total_pages": 13
+    },
+    "final_results_absent": {
+      "directory_exists": false,
+      "files": [],
+      "pass": true,
+      "seed_use_receipts": []
+    },
+    "freeze_status": {
+      "pass": true,
+      "status": "A-004 CLOSED; FINAL-EXECUTION READY; FINAL SCIENTIFIC SEEDS FROZEN AND UNUSED"
+    },
+    "pre_final_seed_manifest": {
+      "checked_files": 72,
+      "failures": [],
+      "manifest_sha256": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+      "pass": true
+    },
+    "readiness_validation": {
+      "pass": true,
+      "sha256": "7bd4760f675641f1fdb84e30de4d22c15b49ec768304f88021aa53a3ee05cfca",
+      "status": "PASS"
+    },
+    "scenario_registry": {
+      "decision_cells": 26,
+      "pass": true,
+      "rows": 100
+    },
+    "seed_index": {
+      "field_count": 13,
+      "pass": true,
+      "rows": 100000,
+      "sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89"
+    }
+  },
+  "confirmation_literal": "EXECUTE_FROZEN_CKD_COMPARATOR_V1_2_0",
+  "date": "2026-08-24",
+  "final_scientific_execution": "NOT RUN",
+  "final_scientific_seeds_used": false,
+  "next_authorised_operation": "One complete execution of the frozen v1.2.0 registry using the final branch, production profile and exact confirmation literal.",
+  "object_name": "CKD comparator simulation v1.2.0 package validation summary",
+  "status": "PASS",
+  "version": "1.2.0"
+}

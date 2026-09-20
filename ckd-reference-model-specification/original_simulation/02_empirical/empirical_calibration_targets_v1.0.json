@@ -1,0 +1,593 @@
+{
+  "object_name": "Quanzhou aggregate empirical anchor targets",
+  "version": "1.0.1-evidence-amendment",
+  "freeze_status": "FROZEN TARGETS; DGP PARAMETERS NOT YET CALIBRATED",
+  "date": "2026-08-22",
+  "data_governance": {
+    "contains_patient_identifiers": false,
+    "contains_row_level_patient_data": false,
+    "raw_data_publicly_distributable": false
+  },
+  "provenance": {
+    "raw_archive_sha256": "4ded46aeb73aaf3fba9b912b142e44c3f7a765685e734d2af75d664a2778cfa1",
+    "terminal_protocol_sha256": "57c032d7112873194127579372578455bcc03ad34f20d649b5f4f8927c7fdca4",
+    "terminal_results_json_sha256": "8137df3377350431f5ca2ed0dd2d1cf642c34e5f07353e81d003eefe29769039",
+    "terminal_dataset_pickle_sha256": "a010480c8d4a8be60685533bb80b3e394bc6422633cc7f5a3c88da2996707f7a",
+    "terminal_feature_matrix_sha256": "8f8316cd80e27989a2844f34fc0b5f1af336311aed660648c77cb0bfdd9d5179",
+    "terminal_run_script_sha256": "9384b7b710ed216bf342d8ede2272fd915be508fad94e4ba0ac894db1285ba46",
+    "reconstruction_status": "Exact reproduction of cohort size, patient count, primary-event count, published descriptive summaries and all seven eGFR-band counts/events from the verified raw extract.",
+    "authoritative_terminal_package_sha256": "e270be4edbdbf742abf454b46491ba0cec4b384c3d9b547deeffed4e8b9ec943",
+    "stageB_interval_evidence_sha256": "658f7010d4618e270af93ad9a970507892423c99b2a4ba445c55b64544faa4b8",
+    "stageB_interval_status": "Paired interval summary incorporated from supplied recomputation using sealed OOF predictions; patient-level arrays remain controlled.",
+    "source_stageB_json_sha256": "fe8dbcadc9fec8df57dfaad32c726ec88305965d8b95874f8d20320c41d29ab5",
+    "source_performance_ladder_sha256": "8233a8321e29308ab9dccafc3c1d1e3893a3c0ae358cedbebb1b8e0f2067a407"
+  },
+  "cohort": {
+    "episodes": 3472,
+    "patients": 3461,
+    "primary_events": 386,
+    "prevalence": 0.11117511520737328,
+    "age": {
+      "median": 65.127099933479,
+      "q25": 55.635822353819215,
+      "q75": 73.438418300031,
+      "mean": 64.47243708953906,
+      "sd": 12.659855222386458,
+      "quantile_grid": [
+        {
+          "probability": 0.0,
+          "value": 19.78314477266372
+        },
+        {
+          "probability": 0.01,
+          "value": 31.512628391043595
+        },
+        {
+          "probability": 0.025,
+          "value": 37.17005883125214
+        },
+        {
+          "probability": 0.05,
+          "value": 41.99376604717718
+        },
+        {
+          "probability": 0.1,
+          "value": 47.795597201529475
+        },
+        {
+          "probability": 0.15,
+          "value": 51.411537782546304
+        },
+        {
+          "probability": 0.2,
+          "value": 54.05942364142139
+        },
+        {
+          "probability": 0.25,
+          "value": 55.635822353819215
+        },
+        {
+          "probability": 0.3,
+          "value": 58.426464216189196
+        },
+        {
+          "probability": 0.35,
+          "value": 60.1872949326665
+        },
+        {
+          "probability": 0.4,
+          "value": 62.1572779969371
+        },
+        {
+          "probability": 0.45,
+          "value": 63.62500910259014
+        },
+        {
+          "probability": 0.5,
+          "value": 65.127099933479
+        },
+        {
+          "probability": 0.55,
+          "value": 66.95815506041268
+        },
+        {
+          "probability": 0.6,
+          "value": 68.58365372549288
+        },
+        {
+          "probability": 0.65,
+          "value": 70.05673962586755
+        },
+        {
+          "probability": 0.7,
+          "value": 71.74286557206159
+        },
+        {
+          "probability": 0.75,
+          "value": 73.438418300031
+        },
+        {
+          "probability": 0.8,
+          "value": 75.7064599077883
+        },
+        {
+          "probability": 0.85,
+          "value": 77.88466979478879
+        },
+        {
+          "probability": 0.9,
+          "value": 80.49565001398108
+        },
+        {
+          "probability": 0.95,
+          "value": 83.66822148412813
+        },
+        {
+          "probability": 0.975,
+          "value": 86.1092451054842
+        },
+        {
+          "probability": 0.99,
+          "value": 89.05747647649873
+        },
+        {
+          "probability": 1.0,
+          "value": 97.2258868980756
+        }
+      ]
+    },
+    "women": {
+      "n": 1209,
+      "pct": 34.82142857142857
+    },
+    "index_egfr": {
+      "median": 80.06,
+      "q25": 51.1575,
+      "q75": 100.725,
+      "mean": 74.95420506912443,
+      "sd": 33.91175027798123,
+      "min": 5.01,
+      "max": 237.45,
+      "quantiles": {
+        "0.01": 6.17,
+        "0.05": 12.020999999999999,
+        "0.1": 24.192,
+        "0.25": 51.1575,
+        "0.5": 80.06,
+        "0.75": 100.725,
+        "0.9": 114.88600000000001,
+        "0.95": 121.93900000000001,
+        "0.99": 139.0219
+      },
+      "quantile_grid": [
+        {
+          "probability": 0.0,
+          "value": 5.01
+        },
+        {
+          "probability": 0.01,
+          "value": 6.17
+        },
+        {
+          "probability": 0.025,
+          "value": 7.71775
+        },
+        {
+          "probability": 0.05,
+          "value": 12.020999999999999
+        },
+        {
+          "probability": 0.1,
+          "value": 24.192
+        },
+        {
+          "probability": 0.15,
+          "value": 32.8865
+        },
+        {
+          "probability": 0.2,
+          "value": 42.938
+        },
+        {
+          "probability": 0.25,
+          "value": 51.1575
+        },
+        {
+          "probability": 0.3,
+          "value": 57.613
+        },
+        {
+          "probability": 0.35,
+          "value": 63.627
+        },
+        {
+          "probability": 0.4,
+          "value": 69.204
+        },
+        {
+          "probability": 0.45,
+          "value": 74.96
+        },
+        {
+          "probability": 0.5,
+          "value": 80.06
+        },
+        {
+          "probability": 0.55,
+          "value": 84.8505
+        },
+        {
+          "probability": 0.6,
+          "value": 89.612
+        },
+        {
+          "probability": 0.65,
+          "value": 93.433
+        },
+        {
+          "probability": 0.7,
+          "value": 96.90199999999999
+        },
+        {
+          "probability": 0.75,
+          "value": 100.725
+        },
+        {
+          "probability": 0.8,
+          "value": 104.48
+        },
+        {
+          "probability": 0.85,
+          "value": 108.97049999999999
+        },
+        {
+          "probability": 0.9,
+          "value": 114.88600000000001
+        },
+        {
+          "probability": 0.95,
+          "value": 121.93900000000001
+        },
+        {
+          "probability": 0.975,
+          "value": 128.25225
+        },
+        {
+          "probability": 0.99,
+          "value": 139.0219
+        },
+        {
+          "probability": 1.0,
+          "value": 237.45
+        }
+      ]
+    },
+    "confirmation_interval_days": {
+      "median": 1.0671643518518519,
+      "q25": 0.7439467592592592,
+      "q75": 3.4200491898148146
+    },
+    "egfr_bands": [
+      {
+        "band": "5-<30",
+        "episodes": 457,
+        "events": 64,
+        "prevalence": 0.1400437636761488
+      },
+      {
+        "band": "30-<45",
+        "episodes": 282,
+        "events": 69,
+        "prevalence": 0.24468085106382978
+      },
+      {
+        "band": "45-<60",
+        "episodes": 375,
+        "events": 76,
+        "prevalence": 0.20266666666666666
+      },
+      {
+        "band": "60-<75",
+        "episodes": 449,
+        "events": 69,
+        "prevalence": 0.15367483296213807
+      },
+      {
+        "band": "75-<90",
+        "episodes": 536,
+        "events": 55,
+        "prevalence": 0.10261194029850747
+      },
+      {
+        "band": "90-<120",
+        "episodes": 1157,
+        "events": 37,
+        "prevalence": 0.03197925669835782
+      },
+      {
+        "band": "120-<250",
+        "episodes": 216,
+        "events": 16,
+        "prevalence": 0.07407407407407407
+      }
+    ],
+    "rules": {
+      "adult_age_years": "18 to 100 inclusive",
+      "index_egfr": "5 < eGFR < 250",
+      "confirming_measurement": "first valid eGFR strictly after index and within 7*24 hours",
+      "cold_start": "no prior valid eGFR or positive numeric serum creatinine in preceding 90*24 hours",
+      "event_threshold_log": 0.2855014339718804,
+      "event_ratio_lower": 0.751637263350867,
+      "event_ratio_upper": 1.3304289831798777
+    },
+    "reference_change_outcome": {
+      "events": 1019,
+      "prevalence": 0.29349078341013823,
+      "threshold_ratio_lower": 0.8583690987124464,
+      "threshold_ratio_upper": 1.165
+    }
+  },
+  "panel": {
+    "n_analytes": 45,
+    "availability_median": 31,
+    "availability_q25": 25,
+    "availability_q75": 32,
+    "cystatin_C_excluded": true,
+    "terminal_feature_manifest_available_in_supplied_archive": false
+  },
+  "performance_targets": [
+    {
+      "model": "L",
+      "label": "Linear eGFR + age + sex logistic",
+      "auroc": 0.6762,
+      "auprc": 0.1761,
+      "brier": 0.09631,
+      "log_loss": 0.33572,
+      "calibration_intercept": -0.07,
+      "calibration_slope": 0.966
+    },
+    {
+      "model": "S",
+      "label": "Spline eGFR + age + sex logistic",
+      "auroc": 0.7153474018295017,
+      "auprc": 0.2525,
+      "brier": 0.09189,
+      "log_loss": 0.31761,
+      "calibration_intercept": -0.062,
+      "calibration_slope": 0.968
+    },
+    {
+      "model": "B",
+      "label": "Baseline-only renal XGBoost",
+      "auroc": 0.7078078590613059,
+      "auprc": 0.2342,
+      "brier": 0.09364,
+      "log_loss": 0.32472,
+      "calibration_intercept": -0.473,
+      "calibration_slope": 0.735
+    },
+    {
+      "model": "F",
+      "label": "Full-panel XGBoost",
+      "auroc": 0.7245033285758804,
+      "auprc": 0.2763,
+      "brier": 0.09223,
+      "log_loss": 0.32097,
+      "calibration_intercept": -0.499,
+      "calibration_slope": 0.682
+    }
+  ],
+  "ordered_contrasts": [
+    {
+      "contrast": "S-L",
+      "description": "Comparator functional-form contrast",
+      "estimate": 0.0391,
+      "ci_lower": 0.02,
+      "ci_upper": 0.058,
+      "interval_status": "authoritative paired patient bootstrap"
+    },
+    {
+      "contrast": "B-S",
+      "description": "Baseline learner contrast",
+      "estimate": -0.0075395427681958,
+      "ci_lower": -0.025867069058943693,
+      "ci_upper": 0.009572242962387723,
+      "interval_status": "supplied paired patient bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    },
+    {
+      "contrast": "F-B",
+      "description": "Within-XGBoost panel-addition contrast",
+      "estimate": 0.0166954695145745,
+      "ci_lower": -0.0068521,
+      "ci_upper": 0.0392967,
+      "interval_status": "authoritative paired patient bootstrap"
+    },
+    {
+      "contrast": "F-S",
+      "description": "Net full-XGBoost-versus-spline contrast = (B-S)+(F-B)",
+      "estimate": 0.0091559267463787,
+      "ci_lower": -0.0147054,
+      "ci_upper": 0.0325555,
+      "interval_status": "authoritative paired patient bootstrap"
+    },
+    {
+      "contrast": "F-L",
+      "description": "Full candidate versus weak linear comparator",
+      "estimate": 0.0483,
+      "ci_lower": 0.0237,
+      "ci_upper": 0.0716,
+      "interval_status": "authoritative paired patient bootstrap"
+    }
+  ],
+  "primary_calibration_targets": {
+    "prevalence": 0.11117511520737328,
+    "aurocs": {
+      "L": 0.6762,
+      "S": 0.7153474018295017,
+      "B": 0.7078078590613059,
+      "F": 0.7245033285758804
+    },
+    "contrasts": {
+      "S-L": 0.0391474018295017,
+      "B-S": -0.0075395427681958,
+      "F-B": 0.0166954695145745
+    },
+    "proper_scores": {
+      "L_brier": 0.09631,
+      "S_brier": 0.09189,
+      "B_brier": 0.09364,
+      "F_brier": 0.09223,
+      "L_log_loss": 0.33572,
+      "S_log_loss": 0.31761,
+      "B_log_loss": 0.32472,
+      "F_log_loss": 0.32097
+    },
+    "risk_shape_by_egfr_band": [
+      {
+        "band": "5-<30",
+        "episodes": 457,
+        "events": 64,
+        "prevalence": 0.1400437636761488
+      },
+      {
+        "band": "30-<45",
+        "episodes": 282,
+        "events": 69,
+        "prevalence": 0.24468085106382978
+      },
+      {
+        "band": "45-<60",
+        "episodes": 375,
+        "events": 76,
+        "prevalence": 0.20266666666666666
+      },
+      {
+        "band": "60-<75",
+        "episodes": 449,
+        "events": 69,
+        "prevalence": 0.15367483296213807
+      },
+      {
+        "band": "75-<90",
+        "episodes": 536,
+        "events": 55,
+        "prevalence": 0.10261194029850747
+      },
+      {
+        "band": "90-<120",
+        "episodes": 1157,
+        "events": 37,
+        "prevalence": 0.03197925669835782
+      },
+      {
+        "band": "120-<250",
+        "episodes": 216,
+        "events": 16,
+        "prevalence": 0.07407407407407407
+      }
+    ]
+  },
+  "known_limitation": "Patient-level OOF prediction arrays are not redistributed in the public package. The B-S and F-B paired interval summary is retained with source hashes and an NPZ-compatible controlled-environment recomputation script. The attached same-day surrogate panel calibration is not a governing anchor because it was not exact-index timestamp safe.",
+  "audit_history": [
+    {
+      "contrast": "B-S_reconstructed",
+      "description": "Protocol-concordant reconstruction of baseline learner contrast",
+      "estimate": -0.0086497100393218,
+      "ci_lower": -0.027721484406837762,
+      "ci_upper": 0.010906694149111088,
+      "interval_status": "supporting only; exact cohort but regenerated predictions, not sealed",
+      "status": "superseded by sealed OOF interval in v1.0.1"
+    }
+  ],
+  "paired_metric_contrasts": [
+    {
+      "contrast": "B-S",
+      "description": "Baseline learner contrast",
+      "metric": "AUROC",
+      "point_estimate": "-0.007540740566623794",
+      "ci_lower": "-0.02586706905894369",
+      "ci_upper": "0.009572242962387723",
+      "orientation": "positive favours renal XGBoost",
+      "interval_status": "supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    },
+    {
+      "contrast": "B-S",
+      "description": "Baseline learner contrast",
+      "metric": "Brier",
+      "point_estimate": "0.001747940289506172",
+      "ci_lower": "-0.0001731315691201093",
+      "ci_upper": "0.003850505942113444",
+      "orientation": "positive favours spline",
+      "interval_status": "supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    },
+    {
+      "contrast": "B-S",
+      "description": "Baseline learner contrast",
+      "metric": "log loss",
+      "point_estimate": "0.007105635168948965",
+      "ci_lower": "0.0002166461995761163",
+      "ci_upper": "0.0144547840992579",
+      "orientation": "positive favours spline",
+      "interval_status": "supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    },
+    {
+      "contrast": "F-B",
+      "description": "Within-XGBoost panel-addition contrast",
+      "metric": "AUROC",
+      "point_estimate": "0.0167029607218292",
+      "ci_lower": "-0.006864025518445479",
+      "ci_upper": "0.03927701562273703",
+      "orientation": "positive favours full XGBoost",
+      "interval_status": "supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    },
+    {
+      "contrast": "F-B",
+      "description": "Within-XGBoost panel-addition contrast",
+      "metric": "Brier",
+      "point_estimate": "-0.001405771337691042",
+      "ci_lower": "-0.004318181308973009",
+      "ci_upper": "0.001453414892086888",
+      "orientation": "negative favours full XGBoost",
+      "interval_status": "supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    },
+    {
+      "contrast": "F-B",
+      "description": "Within-XGBoost panel-addition contrast",
+      "metric": "log loss",
+      "point_estimate": "-0.003743098914613274",
+      "ci_lower": "-0.01380350216827993",
+      "ci_upper": "0.006259131896049471",
+      "orientation": "negative favours full XGBoost",
+      "interval_status": "supplied paired patient-cluster bootstrap from sealed OOF predictions; seed 20260819; 2000 draws"
+    }
+  ],
+  "sealed_oof_validation_targets": {
+    "AUROC": {
+      "S": 0.7153491113133355,
+      "B": 0.7078083707467117,
+      "F": 0.7245113314685409
+    },
+    "Brier": {
+      "S": 0.09189186501334244,
+      "B": 0.09363980530284861,
+      "F": 0.09223403396515757
+    },
+    "log_loss": {
+      "S": 0.3176109896383341,
+      "B": 0.3247166248072831,
+      "F": 0.3209735258926698
+    }
+  },
+  "evidence_amendment": {
+    "package_version": "1.0.1",
+    "protocol_version_changed": false,
+    "B_minus_S_interval_dependency_resolved": true,
+    "public_patient_level_arrays_included": false,
+    "not_adopted": [
+      "Stage C panel calibration",
+      "median absolute panel-baseline correlation of 0.130 as empirical rho_P",
+      "abbreviated attached Stage D specification",
+      "relaxed AUROC-contrast MCSE target of 0.004"
+    ]
+  }
+}

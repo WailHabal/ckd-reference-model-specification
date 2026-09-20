@@ -1,0 +1,157 @@
+{
+  "checks": {
+    "all_100_complete": true,
+    "all_100_terminal": true,
+    "all_standard_outputs_present": true,
+    "final_validation_pass": true,
+    "receipt_execution_complete": true,
+    "receipt_validation_pass": true,
+    "scenario_inventory_still_valid": true,
+    "source_package_manifest_source_files_unchanged": true
+  },
+  "created_at_utc": "2026-08-26T13:02:32+00:00",
+  "execution_status": {
+    "active_scenarios": [],
+    "captured_at_utc": "2026-08-26T13:02:32+00:00",
+    "complete_scenarios": 100,
+    "current_module": null,
+    "execution_identity": "366c79eae56ddb4c23510e7e9ce6d1624e56def0d4f96776ce6c4aab2dc8df9b",
+    "final_validation_present": true,
+    "final_validation_status": "PASS",
+    "invalid_attempts_checkpointed": 0,
+    "invalid_scenarios": 0,
+    "receipt_present": true,
+    "receipt_status": "EXECUTION_COMPLETE",
+    "results_directory_exists": true,
+    "scenarios_started": 100,
+    "standard_outputs_present": {
+      "FINAL_SEED_USE_RECEIPT_v1.2.0.json": true,
+      "all_prespecified_scenario_results_v1.2.0.csv": true,
+      "decision_probabilities_v1.2.0.csv": true,
+      "failure_log_v1.2.0.csv": true,
+      "final_execution_metadata_v1.2.0.json": true,
+      "final_execution_validation_v1.2.0.json": true,
+      "replicate_results_v1.2.0.jsonl.gz": true
+    },
+    "successful_replicates_checkpointed": 21200,
+    "terminal_scenarios": 100
+  },
+  "final_validation": {
+    "checks": {
+      "all_100_scenarios_requested": true,
+      "all_scenario_summaries_present": true,
+      "all_scenarios_complete": true,
+      "decision_output_covers_all_decision_scenarios": true,
+      "final_seed_receipt_present_and_bound": true,
+      "long_scenario_output_covers_all_scenarios": true,
+      "minimum_100_successful_replicates": true,
+      "module_inventory": true,
+      "replicate_count_matches_summaries": true,
+      "replicate_keys_unique": true,
+      "replicate_scenario_hashes_match": true,
+      "standard_output_names_exact": true,
+      "standard_outputs_present": true
+    },
+    "complete_scenarios": 100,
+    "decision_probability_rows": 130,
+    "duplicate_replicate_keys": 0,
+    "execution_identity": "366c79eae56ddb4c23510e7e9ce6d1624e56def0d4f96776ce6c4aab2dc8df9b",
+    "failure_attempt_records": 0,
+    "invalid_cells": [],
+    "invalid_scenarios": 0,
+    "long_scenario_result_rows": 12408,
+    "maximum_run_imprecise_scenarios": [
+      "empirical_anchor/empirical_anchor_v1p1p0",
+      "primary_mechanistic/primary_g0_b0p6",
+      "primary_mechanistic/primary_g0_b0p8",
+      "primary_mechanistic/primary_g0p25_b0p6",
+      "primary_mechanistic/primary_g0p25_b0p8",
+      "primary_mechanistic/primary_g0p5_b0p6",
+      "primary_mechanistic/primary_g0p5_b0p8",
+      "primary_mechanistic/primary_g0p75_b0p6",
+      "primary_mechanistic/primary_g0p75_b0p8",
+      "primary_mechanistic/primary_g1_b0p6",
+      "primary_mechanistic/primary_g1_b0p8"
+    ],
+    "missing_scenario_summaries": [],
+    "object_name": "Final scientific execution validation",
+    "replicate_records": 21200,
+    "replicate_scenario_hash_mismatches": [],
+    "scenario_count": 100,
+    "scenarios_below_100_successful_replicates": [],
+    "schema_version": "1.2.0",
+    "status": "PASS",
+    "unexpected_scenario_summaries": []
+  },
+  "object_name": "Wail post-run validation and handoff report",
+  "receipt": {
+    "confirmation_literal_verified": true,
+    "execution_identity": "366c79eae56ddb4c23510e7e9ce6d1624e56def0d4f96776ce6c4aab2dc8df9b",
+    "final_execution_validation_status": "PASS",
+    "final_scientific_seeds_used": true,
+    "final_seed_index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+    "final_seed_registry_file": "06_seeds\\final_seed_registry_v1.2.0.json",
+    "final_seed_registry_sha256": "444a5f94aeb1190089c13c9c794fac8031d5071cf60b0fac18daa361898fb799",
+    "last_updated_at_utc": "2026-08-26T10:17:28+00:00",
+    "object_name": "Final scientific seed-use receipt",
+    "opened_at_utc": "2026-08-24T21:55:06+00:00",
+    "pre_final_seed_protocol_and_code_manifest_sha256": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+    "scenario_registry_sha256": "7bcabe6921660c92da1eb06fd0883600e99014afb676a0c98943a80be74db6da",
+    "schema_version": "1.2.0",
+    "status": "EXECUTION_COMPLETE"
+  },
+  "standard_output_files": {
+    "FINAL_SEED_USE_RECEIPT_v1.2.0.json": {
+      "bytes": 949,
+      "present": true,
+      "sha256": "acdb5c36967b20a868a9b7d545de575051fb8702dcc177aa5cc1694dd2dd1c66"
+    },
+    "all_prespecified_scenario_results_v1.2.0.csv": {
+      "bytes": 5631920,
+      "present": true,
+      "sha256": "823918f63492ea27f125cd8d5bcf68552980530798f1552006c7e421ca9d5d68"
+    },
+    "decision_probabilities_v1.2.0.csv": {
+      "bytes": 12484,
+      "present": true,
+      "sha256": "07720b1f0a04fbaa7e7f0b6514e8ae987e2a9e5598b44d835d86fe36c0b5c96b"
+    },
+    "failure_log_v1.2.0.csv": {
+      "bytes": 86,
+      "present": true,
+      "sha256": "e9ce5e38cffce43a9e57a3d6508f1a95141970ea14ef651ea16b2560184e7430"
+    },
+    "final_execution_metadata_v1.2.0.json": {
+      "bytes": 4989,
+      "present": true,
+      "sha256": "8f0bb5564f255fde507d79e40495ec0da7572bbc894c28411ad831448dbfc2e5"
+    },
+    "final_execution_validation_v1.2.0.json": {
+      "bytes": 1814,
+      "present": true,
+      "sha256": "abb01d020fb2fbce72615b6721d4d932e18379962c0267347e92d1a596a24c1f"
+    },
+    "replicate_results_v1.2.0.jsonl.gz": {
+      "bytes": 161782329,
+      "present": true,
+      "sha256": "ef3fd63193f0da924905490009890c732c6e015eb1194216bd69dd72e83d5a6d"
+    }
+  },
+  "status": "PASS",
+  "system": {
+    "bundle_root": "C:\\CKD_Wail",
+    "captured_at_utc": "2026-08-26T13:02:32+00:00",
+    "cpu_logical_count": 28,
+    "disk_free_gib": 384.05,
+    "disk_total_gib": 930.5,
+    "hostname": "NZXT-PC",
+    "machine": "AMD64",
+    "memory_bytes": 34163896320,
+    "memory_gib": 31.82,
+    "package_root": "C:\\CKD_Wail\\05_simulation_package\\CKD_Comparator_Simulation_PreExecution_Frozen_Package_v1_2_0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable": "C:\\CKD_Wail\\.venv\\Scripts\\python.exe"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "accepted_anchor_sha256": "e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97",
+  "archived_v1_1_0_registry": "../00_archive_v1_1_0/06_seeds/final_seed_registry_v1.1.0.json",
+  "bootstrap_commitment_rule": "derived from final master after accepted anchor hash is verified",
+  "byte_order": "big",
+  "child_stream_derivation": "uint64_from_first_8_bytes_of_SHA256(str(parent_seed64) + \"|\" + child_label)",
+  "commitment_state": "COMPLETED BEFORE ANY FINAL SCIENTIFIC SEED USE",
+  "derivation": "uint64_from_first_8_bytes_of_SHA256(master + \"|\" + namespace + \"|\" + scenario_id + \"|\" + replicate_id + \"|\" + component_id + \"|\" + replacement_index)",
+  "final_commitment_rule": "SHA256(v1.2.0 pre-final-seed protocol-and-code manifest + accepted v1.1.0 anchor hash + literal CKD-COMPARATOR-v1.2.0-FINAL)",
+  "final_scientific_seeds_used": false,
+  "library_seed_mapping": "seed32 = seed64 mod (2^32-1); zero maps to one",
+  "masters": {
+    "bootstrap": "CKD-COMPARATOR-v1.2.0-BOOT-cd2926c151e17cda76b60a98b3be574c696e09b66980a17105403637e5f494d8",
+    "calibration": "CKD-COMPARATOR-v1.1.0-CAL-20260822",
+    "final": "CKD-COMPARATOR-v1.2.0-FINAL-bf88a1606c86ab74a6e56be2af34d0f0d748a25f2432f9281bef6e0be8d3f3e4",
+    "pilot": "CKD-COMPARATOR-v1.2.0-PILOT-A004-20260824"
+  },
+  "materialised_registry": {
+    "path": "../06_seeds/final_seed_registry_v1.2.0.json",
+    "seed_index_sha256": "fc7a11de1d128266c487ac5d58b5a471611b05e69246d2e9c7afb28b4ed3be89",
+    "sha256": "444a5f94aeb1190089c13c9c794fac8031d5071cf60b0fac18daa361898fb799"
+  },
+  "pre_final_seed_protocol_and_code_manifest_sha256": "90b1992f406943ef09d8c6c859d656ed0798d66d152429d174002b60bbc6e97f",
+  "separation_rules": [
+    "Calibration, pilot and final namespaces never overlap.",
+    "Pilot execution tests are prohibited from reading the final seed index.",
+    "The v1.2.0 final master is generated only after all A-004 governing code and protocol files pass tests and are hashed.",
+    "Replacement attempts use replacement_index 1, 2 or 3; original failures remain recorded."
+  ],
+  "status": "V1.2.0 FINAL SEED MASTER AND INDEX FROZEN; UNUSED",
+  "version": "1.2.0"
+}

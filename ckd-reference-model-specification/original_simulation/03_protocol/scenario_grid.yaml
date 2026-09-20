@@ -1,0 +1,63 @@
+version: 1.2.0
+status: FROZEN BY A-004; AUTHORITATIVE CELLS MATERIALISED IN scenario_registry_v1.2.0.csv
+primary_mechanistic:
+  distribution:
+    z: Normal(0,1)
+    age_std: Normal(0,1)
+    sex: Bernoulli(0.3482142857)
+    w: Normal(0,1)
+  outcome: logit P(Y=1)=alpha+lambda*z+gamma*G(z)+theta_age*age_std+theta_sex*sex+beta*w
+  baseline_shape: second_Hermite
+  fixed:
+    lambda: 0.55
+    theta_age: 0.2
+    theta_sex: 0.1
+    rho_P: 0.0
+    rho_ZS: 0.0
+    rho_W: 0.8
+    n_proxy: 10
+    n_noise: 34
+    n_signal: 1
+    panel_total: 45
+    prevalence: 0.11117511520737328
+    training_n: 3472
+    evaluation_n: 20000
+    missingness: none
+    spline_n_knots: 5
+  grid:
+    gamma: [0.0, 0.25, 0.5, 0.75, 1.0]
+    beta: [0.0, 0.2, 0.4, 0.6, 0.8]
+proxy_sensitivity:
+  gamma: [0.0, 0.5, 1.0]
+  beta: [0.0, 0.4, 0.8]
+  rho_P: [0.0, 0.5, 0.8, 0.9]
+  rho_ZS: 0.0
+  rho_W: 0.8
+signal_contamination_sensitivity:
+  gamma: [0.5, 1.0]
+  beta: [0.4, 0.8]
+  rho_P: [0.0, 0.8]
+  rho_ZS: [0.0, 0.3]
+  rho_W: 0.8
+  constraint: rho_ZS^2+rho_W^2<1
+one_factor_reference: execution_contract.yaml#one_factor_reference_cell
+one_factor_sensitivities:
+  sample_size: [1000, 3472, 10000]
+  event_prevalence: [0.05, 0.11117511520737328, 0.25]
+  signal_reliability_rho_W: [0.5, 0.8, 0.95]
+  panel_dimension: [6, 45, 100]
+  missingness: [none, empirical_like_MCAR, baseline_dependent_MAR]
+  spline_n_knots: [4, 5, 6, 8]
+  alternative_baseline_shapes: [second_Hermite, asymmetric_U, monotonic_saturation]
+cluster_structure:
+  reference_episodes: 3472
+  reference_patients: 3461
+  duplicate_episode_fraction: 0.0031682027649769585
+  scaling_rule: execution_contract.yaml#study_decision_layer.cohort.scaling_rule
+empirical_anchor:
+  accepted_object: ../05_anchor/empirical_anchor_parameters_v1.1.0.json
+  accepted_object_sha256: e1337ca03757d1f3fe405e5c58e5c74b47b1253bfc867c78c4e419cd9e31ca97
+  performance_training_n: 2778
+  performance_evaluation_n: 20000
+  study_episodes: 3472
+  decision_layer: true

@@ -1,0 +1,135 @@
+version: 1.2.0
+freeze_status: PRE-EXECUTION FROZEN BY A-004; FINAL SCIENTIFIC EXECUTION NOT RUN
+common:
+  binary_outcome: true
+  preprocessing_inside_training_fold: true
+  same_folds_all_models: true
+spline_implementation:
+  library: scikit-learn
+  class: SplineTransformer
+  n_knots: 5
+  knots: quantile
+  degree: 3
+  include_bias: false
+  extrapolation: constant
+  definition: Five knot locations as implemented by SplineTransformer, including boundary knot locations. Knot estimation
+    occurs in the training data only.
+  scenario_override: Only prespecified one-factor cells may use 4, 6 or 8; the explicit scenario registry supplies the override.
+logistic:
+  solver: lbfgs
+  C: 1.0
+  l1_ratio: 0.0
+  max_iter: 5000
+  tol: 1.0e-06
+  fit_intercept: true
+xgboost:
+  objective: binary:logistic
+  eval_metric: logloss
+  n_estimators: 350
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 2.0
+  reg_alpha: 0.0
+  min_child_weight: 5.0
+  tree_method: hist
+  max_bin: 256
+  device: cpu
+  n_jobs: 1
+  verbosity: 0
+arms:
+- id: L
+  learner: logistic
+  information:
+  - z
+  - age_std
+  - sex
+  baseline_form: linear
+  role: weak-comparator diagnostic
+- id: A0
+  learner: logistic
+  information:
+  - spline(z)
+  - age_std
+  - sex
+  baseline_form: five-quantile-knot cubic spline
+  role: adequate additive baseline comparator
+- id: A1
+  learner: logistic
+  information:
+  - spline(z)
+  - age_std
+  - sex
+  - proxy_channels
+  - noise_channels
+  - missingness_indicators_if_applicable
+  role: additive proxy/noise arm
+- id: A2
+  learner: logistic
+  information:
+  - spline(z)
+  - age_std
+  - sex
+  - proxy_channels
+  - noise_channels
+  - signal_channel
+  - missingness_indicators_if_applicable
+  role: additive full-information arm
+- id: X0
+  learner: xgboost
+  information:
+  - z
+  - age_std
+  - sex
+  role: baseline learner arm
+- id: X1
+  learner: xgboost
+  information:
+  - z
+  - age_std
+  - sex
+  - proxy_channels
+  - noise_channels
+  - missingness_indicators_if_applicable
+  role: XGBoost proxy/noise arm
+- id: X2
+  learner: xgboost
+  information:
+  - z
+  - age_std
+  - sex
+  - proxy_channels
+  - noise_channels
+  - signal_channel
+  - missingness_indicators_if_applicable
+  role: XGBoost full-information arm
+- id: O
+  learner: logistic
+  information:
+  - z
+  - H2(z)
+  - age_std
+  - sex
+  unpenalized: true
+  role: exact baseline oracle for spline adequacy
+secondary_diagnostic:
+  id: O_signal
+  learner: logistic
+  information:
+  - z
+  - H2(z)
+  - age_std
+  - sex
+  - w
+  unpenalized: true
+  role: latent full-information ceiling; not part of eight-arm primary decomposition
+implementation_clarifications:
+  continuous_scaling: For logistic arms, spline-basis columns, age and continuous panel channels are median-imputed when needed
+    and standardized in the training partition; sex is passed unscaled.
+  xgboost_missingness: XGBoost receives native missing values and matched missingness indicators when missingness is present.
+  anchor_baseline_input: Anchor L, A0 and X0/X2 receive raw eGFR; anchor O receives the exact accepted orthogonal linear and seven-band nonlinear terms x and r. Mechanistic modules receive z as the observed baseline and O receives z plus the scenario-specific frozen nonlinear basis.
+  seed_mapping: Committed uint64 seeds are mapped to non-zero uint32 by seed64 mod (2^32-1), with zero mapped to one, before
+    scikit-learn or XGBoost use.
+  missingness_indicators: Logistic and XGBoost use training-defined panel-channel indicators only; baseline, age and sex are
+    never made missing.

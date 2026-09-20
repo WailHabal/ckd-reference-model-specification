@@ -1,0 +1,19 @@
+{
+  "streams": [
+    {
+      "file": "\u68c0\u9a8c.csv",
+      "rows": 1216188,
+      "parsed_timestamps": 1216188
+    },
+    {
+      "file": "\u95e8\u8bca\u68c0\u9a8c.csv",
+      "rows": 260518,
+      "parsed_timestamps": 260518
+    }
+  ],
+  "encoding": "GB18030",
+  "timestamp_parsing": "mixed",
+  "demographic_rows": 10093,
+  "demographic_unique_patients": 10093,
+  "disclosure": "No identifiers exported to results"
+}
