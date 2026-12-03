@@ -33,7 +33,7 @@
     "L": "logistic; linear index eGFR + age + sex",
     "S": "logistic; cubic spline eGFR + age + sex",
     "B": "XGBoost; index eGFR + age + sex",
-    "F": "XGBoost; baseline + original fixed 45-analyte panel (terminal manifest unresolved)"
+    "F": "XGBoost; baseline + original fixed 45-analyte panel (manifest recovered October 2026; restricted original inputs not distributed)"
   },
   "simulation_arms": {
     "X0": "XGBoost baseline + age + sex",

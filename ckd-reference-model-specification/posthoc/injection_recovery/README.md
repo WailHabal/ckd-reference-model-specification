@@ -10,10 +10,13 @@ The raw archive reproduces all reported cohort-flow and band-count checks:
 1,209 female episodes, 3,450 singleton patients and 11 pairs. Age and sex are included.
 A record-level sealed cohort file was not supplied for a row-by-row comparison.
 
-The terminal 45-analyte manifest and complete terminal preprocessing code were NOT
-recovered. The expanded model is therefore labelled **R45**, never F. R45 is a new,
-outcome-blind panel consisting of the 45 non-eGFR/non-cystatin-C analytes with highest
-valid availability in the 24 hours at or before index time, ties lexical. Its median
+At the time this extension was implemented, the original terminal 45-analyte manifest
+and original preprocessing code had not yet been recovered for use in the extension.
+These original empirical materials were subsequently recovered and verified in October
+2026, without changing this separately specified analysis. The expanded model in this
+extension remains **R45**, never F. R45 is a distinct, outcome-blind panel consisting
+of the 45 non-eGFR/non-cystatin-C analytes with highest valid availability in the 24
+hours at or before index time, ties lexical. Its median
 availability is 33 (IQR 23–42), not the manuscript's 31 (25–32). This discrepancy must
 not be erased by changing panels until a desired result or missingness pattern is obtained.
 
@@ -35,8 +38,8 @@ Seven arms are refitted for every synthetic dataset: L, S, B, R45, S_W, B_W and 
 All use common stratified patient-grouped five-fold CV. The 2,000 paired bootstrap draws
 resample patients with replacement and retain all episode multiplicities; predictions
 are fixed within those draws. The AUROC gate is point increment >=0.020 and percentile
-95% lower limit >0. The original terminal fold seed is unavailable; this extension
-uses its own recorded seeds. No empirical clinical-utility calculation is performed.
+95% lower limit >0. The original saved terminal fold-membership vector was not available to this
+extension; it uses its own recorded seeds. No empirical clinical-utility calculation is performed.
 
 At beta=0, the panel supplies no **additional conditional outcome information beyond
 baseline under the generating model**. It is not necessarily independent noise and can

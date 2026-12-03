@@ -1,61 +1,51 @@
-CKD Figure 4 revised publication set — v3
-============================================
+CKD Figure 4 — Reproduction from aggregate scenario results
+=========================================================
 
-SCIENTIFIC SOURCE
-The scenario output CSV in source_data/ is byte-identical to the corresponding
-final-results CSV in CKD_Wail.zip.
-SHA-256: 823918f63492ea27f125cd8d5bcf68552980530798f1552006c7e421ca9d5d68
+Scientific scope
+----------------
+Figure 4 summarises proxy/noise, signal-contamination and one-factor
+sensitivity scenarios from the completed frozen simulation. The script
+`reproduce_figure4.py` plots already computed aggregate estimates; it
+neither retrains models nor reruns simulations.
 
-The attached Figure 4 v1 Word documents supplied the title, terminology and
-Results structure. Revision v3 changes the reporting presentation only.
-No fitted model, simulation, scenario definition or saved numerical result changed.
+Inputs available in this repository
+-----------------------------------
+The executable script is in this folder. The input used for a reproducible
+plot is the final aggregate scenario-results CSV at:
 
-ARTWORK
-CKD_Figure_4_v3.eps              Vector EPS, not a bitmap wrapped as EPS
-CKD_Figure_4_600dpi_v3.png       4320 x 3960 pixels, nominal 600 dpi
-CKD_Figure_4_600dpi_v3.jpg       4320 x 3960 pixels, 600 dpi
-CKD_Figure_4_v3.svg             Outlined, vector source
-CKD_Figure_4_v3_vector.pdf      Vector intermediate, independently checked for raster images
+  ../../original_simulation/08_results/all_prespecified_scenario_results_v1.2.0.csv
 
-DOCUMENTS
-CKD_Figure_4_Title_and_Legend_v3.docx       One page: figure with title and legend
-CKD_Figure_4_Results_Text_v3.docx          One page: question, context, observations, interpretation, conclusion
-CKD_Figure_4_Legend_and_Results_v3.docx     Two pages combining the above
+The `plot_data/` folder retains panel-specific numerical summaries. The
+historical `MANIFEST.sha256` in this directory documents a larger figure
+production bundle, including original Word documents and artwork not all
+shipped as individual files in this GitHub folder. It should not be used as
+a completeness manifest for the current GitHub directory.
 
-CHANGES FROM THE ATTACHED VERSION
-- Four uppercase panels A–D, no panel titles.
-- No connecting lines between condition summaries in A/B.
-- Large symbols use arithmetic means of scenario means, not medians.
-- All scenarios have equal weight in each summary, irrespective of replicate count.
-- C isolates X1-X0; D shows A0-L and X2-X1 on aligned factor rows.
-- Pale filled strips span scenario minima and maxima; small points show each level.
-  These are design-variation ranges, not confidence intervals.
-- All series keys are in dedicated margin space outside the axes.
-- Rose squares consistently identify additive-model contrasts, carmine circles
-  identify XGBoost contrasts, and dark triangles identify the signal interaction.
-  Read the revised keys rather than carrying over the old bottom-panel symbol mapping.
-- Small graphical offsets separate symbols only.
-- The slight negative monotonic-saturation A0-L mean is retained.
-- Results and legend specify the arithmetic aggregation and the prespecified
-  scope restriction of the study-decision layer.
-- The small interaction is interpreted as similar AUROC increments, not proof of equivalence.
+Reproduction
+------------
+From the `figures/figure4/` directory, after installing the dependencies
+in `requirements.txt` and making `pdftops` (Poppler) available:
 
-REPRODUCTION
-From this folder:
-  python reproduce_figure4.py --source source_data/CKD_Wail_All_Prespecified_Scenario_Results.csv --out .
-  python reproduce_word_files.py --root .
+  python reproduce_figure4.py --source ../../original_simulation/08_results/all_prespecified_scenario_results_v1.2.0.csv --out figure4_reproduced
 
-Dependencies: Python, NumPy, pandas, Matplotlib, CairoSVG, Pillow, python-docx;
-Poppler pdftops is needed for EPS export. Ghostscript was used for an independent
-EPS-rendering check. No external network access or new simulation is required.
-A suitable sans-serif font is selected from Arial, Arimo, Liberation Sans or
-DejaVu Sans; fonts are not distributed. The delivered figure used Arimo.
-The SVG uses vector glyph outlines for stable rendering.
+The script produces SVG, PDF, EPS, PNG, JPEG and panel-summary CSV output in
+the chosen output folder. `pdftops` is required for EPS conversion; CairoSVG
+and Pillow are also required. Figure appearance can depend on installed fonts
+and rendering software.
 
-plot_data/ includes every plotted scenario mean and the exact group summaries.
-figure4_validation.json records the numerical and layout checks.
-text_number_checks.json records the full-precision ranges behind the Results.
-The "median_for_audit_only" column is included solely to distinguish the former
-aggregation; it is not used for any plotted large symbol.
+Verification of the supplied code
+---------------------------------
+On 3 December 2026, the plotting script was executed against the
+repository's own `all_prespecified_scenario_results_v1.2.0.csv` in a separate
+output directory. The generated SVG, 600-dpi PNG, JPEG and EPS files matched
+the historical artwork hashes in the figure manifest. The generated vector
+PDF differed byte-for-byte from the historic PDF, consistent with an output
+that is sensitive to the rendering/conversion environment; an exact PDF
+binary match is not claimed. No model fitting was performed.
 
-Figure 4 v3 supersedes the earlier median-based artwork and its Word files.
+Historical documentation
+------------------------
+The original figure-production README described a separate Word-document
+production bundle with different source paths. The current instructions
+refer only to files available in this repository. The full scientific
+numerical sources and reported figure interpretation are unchanged.

@@ -1,21 +1,21 @@
 # Repository scope
 
-This is a cleaned GitHub-facing reproducibility repository, not a verbatim copy of the full operator
-return package.
+This repository provides code and aggregate evidence for the comparator-specification study described in *Baseline representation can reverse conclusions about incremental value in clinical AI*.
 
-Included:
-- executed frozen v1.2.0 original simulation code and key provenance;
-- accepted anchor and seed/validation records;
-- compact final original-simulation results;
-- executable post hoc injection-recovery and paired noise-perturbation packages;
-- specification-level ML reference implementation;
-- Figure 4 and Figure 6 reproduction material;
-- Supplementary Data 1–3.
+## Included
 
-Excluded:
-- raw/patient-level clinical data;
-- the large 161 MB replicate-level result file (Zenodo-only);
-- duplicate historical package copies and internal Word reports;
-- the aborted non-reportable v1.2.1 attempt as active code.
+- `original_simulation/`: final frozen v1.2.0 simulation source, scenario definitions, calibrated-anchor materials, seed registry, execution validation and compact aggregate results.
+- `posthoc/`: separately executed injection–recovery and paired noise-perturbation analyses.
+- `ml_reference/`: specification-level implementations illustrating reported model families; these are not replacements for the frozen clinical model-fitting programs.
+- `figures/`: figure-reproduction code and supporting aggregate inputs.
+- `supplementary_data/`: numerical workbooks and an historical source-to-workbook transfer map.
+- `environment/` and `validation/`: environment and validation records. Historical environment receipts must not be mistaken for installation requirements.
+- `Zenodo_release/`: preserved snapshot of the deposited supplementary and reproducibility materials, including the separately released TALA HTML. The [Zenodo DOI](https://doi.org/10.5281/zenodo.22862896) identifies the authoritative published deposit.
 
-The original simulation and the two post hoc extensions remain clearly separated.
+## Not distributed
+
+Patient-level records, original individual empirical predictions, restricted raw hospital data and identifiable linkage keys are excluded from the intended public materials. The 161,782,329-byte original replicate-level simulation file is also not included in the public GitHub or Zenodo release; its historical identity is recorded, and aggregate simulation outputs are provided.
+
+The original October archive established the S/B/F saved-prediction provenance and the original F feature manifest. The public release does not imply that these restricted original files have been redistributed. The later L predictions, saved historical fold vector and some laboratory-source details remain unavailable for independent verification.
+
+The original simulation, the two post hoc experiments, the October saved-prediction audit and the specification-level model reference have different execution scopes. They must not be described as one interchangeable or completely reproducible clinical pipeline.

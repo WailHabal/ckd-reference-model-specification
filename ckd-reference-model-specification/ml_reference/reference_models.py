@@ -1,9 +1,11 @@
-"""Specification-level reference models for the CKD comparator study.
+"""Illustrative model-family implementations for the CKD comparator study.
 
-This file is NOT the unrecovered terminal empirical F implementation.
-It encodes the published learner settings for reproducibility checks and
-synthetic examples. Exact empirical refitting additionally requires the
-terminal panel manifest and preprocessing specification.
+These utilities are not the original empirical fitting scripts and cannot
+reproduce archived patient-level predictions. The original S/B/F terminal
+code and F feature manifest were recovered and audited in October 2026, but
+the restricted prediction inputs are not distributed in this repository.
+The example spline pipeline below is intentionally not the empirical S
+pipeline; it transforms every input column, not eGFR alone.
 """
 from __future__ import annotations
 import numpy as np
@@ -31,8 +33,9 @@ def linear_logistic():
     ])
 
 def spline_logistic(eGFR_col=0):
-    # Minimal all-continuous reference implementation. In the manuscript,
-    # sex is left unscaled and training-fold preprocessing is used.
+    # Illustrative all-column spline model, not the empirical S estimator.
+    # The eGFR_col argument is retained for compatibility but is not used;
+    # this example splines every column and should not reproduce S results.
     spline = SplineTransformer(n_knots=5, degree=3, include_bias=False,
                                knots='quantile', extrapolation='constant')
     return Pipeline([

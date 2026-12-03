@@ -1,16 +1,18 @@
-# Machine-learning content
+# Model-family reference implementations
 
-This directory documents the machine-learning components used in the CKD comparator-specification study and provides a small specification-level reference implementation.
+This directory contains **specification-level example implementations** of model families used in the CKD comparator-specification study. It is not a copy of the exact original empirical training pipeline and should not be used to claim pointwise reproduction of its historical fitted predictions.
 
-## What it represents
+## Model families
 
-- Empirical baseline XGBoost B: index eGFR, age, recorded sex.
-- Empirical full-panel XGBoost F: baseline information plus the original fixed 45-analyte panel.
-- Simulation XGBoost arms X0/X1/X2 with corresponding information sets.
-- Fixed XGBoost settings reported in the manuscript: binary logistic objective, 350 trees, max depth 3, learning rate 0.05, row and column subsampling 0.8, L2 penalty 2, L1 penalty 0, minimum child weight 5, histogram fitting, max_bin 256, one CPU thread.
+- **S:** baseline logistic regression with a spline representation of index eGFR, alongside age and recorded sex.
+- **B:** baseline XGBoost using index eGFR, age and recorded sex.
+- **F:** full-panel XGBoost using the baseline predictors and the original ordered 45-analyte laboratory panel.
+- **Simulation X₀/X₁/X₂:** XGBoost arms with the information sets specified in the frozen simulation protocol.
 
-## Critical limitation
+The reported XGBoost configuration includes a binary logistic objective, 350 trees, maximum depth 3, learning rate 0.05, row and column subsampling 0.8, L2 penalty 2, L1 penalty 0, minimum child weight 5, histogram fitting, max_bin 256, and one CPU thread. Exact training-fold preprocessing and feature handling must be taken from the relevant executed study implementation rather than inferred from this minimal reference module.
 
-The original terminal empirical F implementation cannot be certified as exactly reproducible from this directory because the terminal 45-analyte manifest and terminal empirical preprocessing specification are not recovered. The code in `reference_models.py` is therefore labelled a **reference implementation**, not the frozen terminal empirical code. The post hoc execution folders contain the exact code used for the later R45 and perturbation analyses.
+## Empirical recovery and limits
 
-The original frozen simulation source should be deposited separately/merged from the executed package identified in `../01_original_prespecified_simulation/`.
+The ordered original F analyte manifest and original terminal source code **were recovered in October 2026** and the original S/B/F saved predictions passed the documented saved-output audit. They are not redistributed here as restricted clinical inputs or prediction arrays. Consequently, `reference_models.py` remains a **reference implementation**, not the recovered terminal fitting code or a stand-alone empirical reproduction package.
+
+The separately specified R45 panel used in `posthoc/injection_recovery/` is not F, even though each panel contains 45 analyte channels. Original simulation code is provided under `original_simulation/`, rather than being reconstructed from these reference examples.

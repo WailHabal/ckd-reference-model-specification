@@ -1,16 +1,12 @@
-# Large replicate-level result file
+# Large replicate-level result file (not publicly distributed)
 
-The final scientific execution produced:
+The frozen v1.2.0 scientific execution recorded the following output:
 
-`replicate_results_v1.2.0.jsonl.gz`
-
-Recorded metadata:
-
-- bytes: `161782329`
+- File: `replicate_results_v1.2.0.jsonl.gz`
+- Size: **161,782,329 bytes**
 - SHA-256: `ef3fd63193f0da924905490009890c732c6e015eb1194216bd69dd72e83d5a6d`
-- replicate records: `21200`
+- Successful replicate records: **21,200**
 
-The file is intentionally excluded from GitHub because it exceeds GitHub's normal single-file limit
-and belongs in the final Zenodo deposition.
+The replicate-level file is **not included** in this GitHub repository or the published Zenodo reproducibility deposit. These recorded properties provide provenance for the original execution; they are not a substitute for possession of the complete file.
 
-The aggregate long-form result table and final validation object are retained in this repository.
+The available aggregate long-form simulation results and final validation records are retained separately in this repository.

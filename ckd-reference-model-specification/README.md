@@ -22,6 +22,7 @@ The empirical endpoint is an **operational laboratory-change outcome**, not inci
 | `supplementary_data/` | Supplementary numerical workbooks and table-mapping materials. |
 | `environment/` | Recorded computational environment specifications. |
 | `validation/` | Validation and reproducibility records. |
+| `Zenodo_release/` | Preserved snapshot of deposited reproducibility materials and TALA HTML; see the published Zenodo DOI for the archival record. |
 | `docs/` | Data-availability and methodological documentation. |
 
 The [Zenodo deposit](https://doi.org/10.5281/zenodo.22862896) is the archival record for the released supplementary workbooks and consolidated reproducibility materials. Files may be organised differently between the two repositories.
@@ -48,7 +49,7 @@ No patient-level clinical records, identifiable linkage keys, individual empiric
 
 ## Companion software
 
-**TALA v1.2.2 (Tool for Appraising Learning Algorithms)** is provided separately as Supplementary Software 1 through the [Zenodo record](https://doi.org/10.5281/zenodo.22862896). TALA was not used to generate the numerical results reported in the study. Copyright in TALA is held by **Ulster University**. The TALA application is not included in this GitHub source tree.
+**TALA v1.2.2 (Tool for Appraising Learning Algorithms)** is provided separately as Supplementary Software 1 through the [Zenodo record](https://doi.org/10.5281/zenodo.22862896). TALA was not used to generate the numerical results reported in the study. Copyright in TALA is held by **Ulster University**. The TALA HTML is retained within the `Zenodo_release/` snapshot; it is not part of the modelling source code or a dependency of the analyses.
 
 ## Citation and rights
 

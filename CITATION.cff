@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the archived CKD reproducibility record and the associated study when using these materials."
+title: "Baseline representation can reverse conclusions about incremental value in clinical AI"
+type: software
+version: "1.0.0"
+doi: 10.5281/zenodo.22862896
+url: https://doi.org/10.5281/zenodo.22862896
+repository-code: https://github.com/WailHabal/ckd-reference-model-specification
+authors:
+  - family-names: Habal
+    given-names: Wail
+  - family-names: Huang
+    given-names: Xiaoyan
+  - family-names: Hong
+    given-names: Zhenzhen
+  - family-names: Peng
+    given-names: Xuefeng
+  - family-names: McPherson
+    given-names: Peter A. C.
+  - family-names: Luo
+    given-names: Ruoyin
+  - family-names: Zhang
+    given-names: Yi
+  - family-names: Webba da Silva
+    given-names: Mateus
+keywords:
+  - clinical prediction
+  - reference-model specification
+  - simulation
+  - incremental predictive value
+  - reproducibility
