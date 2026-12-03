@@ -1,85 +1,57 @@
-# How reference model specification shapes apparent incremental predictive value
+# Baseline representation can reverse conclusions about incremental value in clinical AI
 
-This repository contains reproducibility materials for the CKD comparator-specification study.
+**Code, aggregate results and reproducibility materials** for the CKD comparator-specification study.
 
-## Study purpose
+**Published research deposit:** [Zenodo — DOI: 10.5281/zenodo.22862896](https://doi.org/10.5281/zenodo.22862896)
 
-The study examines whether the apparent incremental predictive value of a candidate model changes
-when the same baseline information is represented differently in the comparator. It separates
-baseline functional-form effects, learner effects, and added-information effects.
+## Overview
 
-The clinical patient-level dataset is not redistributed here.
+This study examines how alternative representations of the **same baseline information** in a reference model can change conclusions about the apparent incremental predictive value of a candidate machine-learning model. The empirical application evaluates short-interval changes in estimated glomerular filtration rate (eGFR), alongside controlled simulation and post hoc sensitivity analyses.
 
-## Repository contents
+The empirical endpoint is an **operational laboratory-change outcome**, not incident chronic kidney disease or confirmed clinical deterioration. The analysis distinguishes baseline functional-form, learner and additional-information comparisons without assigning causal contributions to any one component.
 
-- `original_simulation/` — executed frozen v1.2.0 100-scenario simulation package, accepted anchor,
-  seed records, validation evidence, and compact final results.
-- `posthoc/injection_recovery/` — executable post hoc injection-recovery analysis.
-- `posthoc/noise_perturbation/` — executable post hoc paired noise-perturbation analysis.
-- `ml_reference/` — specification-level reference implementation of the main model families.
-- `figures/` — reproduction material for Figures 4 and 6.
-- `supplementary_data/` — Supplementary Data 1–3 and the SI table-transfer map.
-- `environment/` — frozen environment specifications for the original simulation.
-- `provenance/` — key execution/recovery validation records.
-- `docs/` — data-availability and release/Zenodo notes.
+## Repository structure
 
-## Original prespecified simulation
+| Directory | Contents |
+| --- | --- |
+| `original_simulation/` | Frozen simulation implementation (v1.2.0), scenario specifications, calibrated-anchor materials, seed registry, validation records and aggregate results. |
+| `posthoc/injection_recovery/` | Post hoc semi-synthetic injection–recovery implementation and supporting materials. |
+| `posthoc/noise_perturbation/` | Post hoc paired noise-perturbation implementation and supporting materials. |
+| `ml_reference/` | Reference implementations and specifications for the principal model families. |
+| `figures/` | Figure-reproduction scripts and supporting aggregate inputs. |
+| `supplementary_data/` | Supplementary numerical workbooks and table-mapping materials. |
+| `environment/` | Recorded computational environment specifications. |
+| `validation/` | Validation and reproducibility records. |
+| `docs/` | Data-availability and methodological documentation. |
 
-The final v1.2.0 scientific execution is recorded as **PASS**:
+The [Zenodo deposit](https://doi.org/10.5281/zenodo.22862896) is the archival record for the released supplementary workbooks and consolidated reproducibility materials. Files may be organised differently between the two repositories.
 
-- 100/100 scenarios complete
-- 21,200 successful replicate records
-- 0 invalid scenarios
-- 0 duplicate replicate keys
-- 0 failure-attempt records
+## Original simulation
 
-The large file `replicate_results_v1.2.0.jsonl.gz` is intentionally excluded from GitHub and is
-reserved for the final Zenodo deposition.
+The recorded frozen v1.2.0 execution completed **100 of 100 scenarios**, with **21,200 successful replicate records**, no invalid scenarios, no duplicate replicate keys and no recorded failed attempts. The public materials provide the implementation, specifications, seeds, validation evidence and aggregate outputs.
 
-Recorded identity:
-- size: 161,782,329 bytes
-- SHA-256: `ef3fd63193f0da924905490009890c732c6e015eb1194216bd69dd72e83d5a6d`
+The large replicate-level file `replicate_results_v1.2.0.jsonl.gz` (161,782,329 bytes; SHA-256 `ef3fd63193f0da924905490009890c732c6e015eb1194216bd69dd72e83d5a6d`) is **not included** in this repository or the released Zenodo bundle. Its recorded identity is retained for provenance; its absence limits direct rechecking of every original replicate.
+
+## Recovered empirical audit
+
+Following recovery of the original terminal empirical archive in October 2026, the original **S (spline logistic), B (baseline XGBoost) and F (full-panel XGBoost)** saved predictions and the original F 45-analyte feature manifest were verified. The saved-output audit reproduced **52 performance measures**, **26 calibration coefficients** and **75 historical bootstrap summaries** within the documented numerical tolerances. Subsequent timing and event-direction diagnostics evaluated unchanged predictions with patient-grouped resampling; the original models were not retrained for that audit.
+
+The original empirical prediction files and patient-level clinical data are not public. The later linear comparator **L** is not represented by an authenticated original prediction file in the recovered terminal archive. The historical saved fold-membership vector and some laboratory-source metadata also remain unavailable. These limits should not be confused with a failure of the verified S/B/F saved-output checks.
 
 ## Post hoc analyses
 
-The two post hoc analyses are separate from the original 100-scenario programme and did not overwrite it.
+The injection–recovery study uses a separately specified, outcome-blind reconstructed analyte panel, **R45**. R45 is **not** the original empirical F panel and is not interchangeable with it. The paired noise-perturbation study evaluates specified constructed-outcome sensitivities. These analyses are post hoc and did not replace the frozen 100-scenario simulation or the original empirical model-development decision.
 
-### Injection-recovery
+## Data access and reproducibility
 
-The deposited package reconstructs an outcome-blind panel called **R45**. R45 is not the unrecovered
-terminal empirical F panel and must not be described as F. Full re-execution requires the restricted
-original clinical archive, which is not distributed.
+No patient-level clinical records, identifiable linkage keys, individual empirical predictions or restricted raw hospital extracts are distributed in this repository. Some empirical analyses require authorised clinical inputs for complete re-execution. Public code and aggregate outputs support examination of the documented methods and checks, but do not constitute independent reproduction of restricted source-data construction or original clinical model training.
 
-### Paired noise perturbation
+## Companion software
 
-The deposited package contains the executable paired measurement-error sensitivity analysis. Full
-re-execution likewise requires the restricted original clinical archive.
+**TALA v1.2.2 (Tool for Appraising Learning Algorithms)** is provided separately as Supplementary Software 1 through the [Zenodo record](https://doi.org/10.5281/zenodo.22862896). TALA was not used to generate the numerical results reported in the study. Copyright in TALA is held by **Ulster University**. The TALA application is not included in this GitHub source tree.
 
-## Controlled-data boundary
+## Citation and rights
 
-This repository does **not** contain:
-- patient-level clinical records;
-- reversible identifiers/linkage keys;
-- individual-level empirical predictions or fold assignments;
-- the restricted raw Quanzhou archive.
+Please cite the associated study and the [Zenodo reproducibility record](https://doi.org/10.5281/zenodo.22862896) when using these materials. The manuscript's final journal citation can be added when available.
 
-The original terminal 45-analyte manifest and terminal preprocessing specification for empirical
-model F remain unrecovered.
-
-## GitHub and Zenodo
-
-This GitHub repository is the clean code and reproducibility interface for the project.
-
-The final Zenodo record is the archival publication release and is intended to contain the fixed
-reproducibility archive, Supplementary Data 1–3, the original frozen simulation material, and large
-machine-readable outputs that are not suitable for the GitHub tree.
-
-The GitHub and Zenodo releases should remain scientifically consistent, but their directory layouts do
-not need to be identical.
-
-## Release status
-
-Keep this repository **private** while the manuscript and metadata are being finalised. Before public
-release, confirm the author list, licence, final data-access statement, manuscript citation, and Zenodo DOI.
-
-`CITATION.cff.template` is intentionally a template until those details are final.
+The code and other deposited materials remain subject to their applicable copyright and licensing terms. Public visibility alone does not grant a general software reuse licence. TALA's ownership and any separate distribution terms are not altered by this repository.
